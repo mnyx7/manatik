@@ -59,12 +59,19 @@ struct PaymentRemindersSection: View {
         .sheet(isPresented: $viewModel.isShowingReminderEditor) {
             ReminderEditorView(
                 reminder: viewModel.editingReminder,
-                currency: viewModel.currentCurrency
+                currency: viewModel.currentCurrency,
+                categories: reminderCategories
             ) { saved in
                 viewModel.saveReminder(saved)
                 Task { await syncReminders() }
             }
         }
+    }
+
+    private var reminderCategories: [TransactionCategory] {
+        let deleted = viewModel.store.state.deletedDefaultCategoryIDs
+        let existingID = viewModel.editingReminder?.categoryID
+        return DefaultCategories.all.filter { $0.id == existingID || !deleted.contains($0.id) }
     }
 
     @ViewBuilder

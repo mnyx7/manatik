@@ -18,6 +18,7 @@ enum RootDestination: Hashable {
     case yearOverview
     case reminders
     case categoryManager
+    case quickAddSettings
     case recurringSeries
     case about
 }
@@ -410,6 +411,8 @@ struct RootView: View {
         // Settings pages go through the path too. A view-based NavigationLink
         // is not recorded in `path`, so the tab bar thought nothing was open
         // and swapped the screen underneath while the page stayed on top.
+        case .quickAddSettings:
+            QuickAddSettingsView(store: store)
         case .categoryManager:
             CategoryManagerView(viewModel: SettingsViewModel(store: store))
         case .recurringSeries:

@@ -47,6 +47,7 @@ struct PersistenceIssue: Identifiable {
 
 struct PendingImport {
     let state: AppState
+    let fingerprint: String
     let incomingTransactionCount: Int
     let incomingSeriesCount: Int
     let currentTransactionCount: Int
@@ -159,7 +160,9 @@ final class AppStore {
     }
 
     private var orderedCategories: [TransactionCategory] {
-        let merged = DefaultCategories.merged(with: state.customCategories)
+        let merged = DefaultCategories.merged(with: state.customCategories).filter {
+            !state.deletedDefaultCategoryIDs.contains($0.id)
+        }
         guard !state.categoryOrder.isEmpty else { return merged }
 
         let rank = Dictionary(
@@ -230,7 +233,7 @@ final class AppStore {
 
         let id = DefaultCategories.makeCustomID(
             from: trimmed,
-            existing: categories.map(\.id)
+            existing: allCategoriesInOrder.map(\.id)
         )
         let category = TransactionCategory(
             id: id,
@@ -244,10 +247,17 @@ final class AppStore {
         return category
     }
 
-    /// Entries keep their category id, so removing a custom category leaves
-    /// them showing the fallback rather than silently changing their amounts.
-    func deleteCustomCategory(id: String) {
-        state.customCategories.removeAll { $0.id == id }
+    /// Keep built-in metadata available for existing entries and automatic postings.
+    func deleteCategory(id: String) {
+        guard let category = allCategoriesInOrder.first(where: { $0.id == id }) else { return }
+        if category.isCustom {
+            state.customCategories.removeAll { $0.id == id }
+        } else {
+            state.deletedDefaultCategoryIDs.insert(id)
+        }
+        state.categoryOrder.removeAll { $0 == id }
+        state.hiddenCategoryIDs.remove(id)
+        state.settings.quickAddCategoryIDs.removeAll { $0 == id }
         mutated()
     }
 
@@ -706,7 +716,7 @@ final class AppStore {
         // One assignment, so one change notification instead of seven.
         state.transactions[index] = updated
 
-        AttachmentStore.delete(removedAttachments)
+        deleteUnreferencedAttachments(removedAttachments)
         mutated()
     }
 
@@ -1086,7 +1096,7 @@ final class AppStore {
     /// bill photo and then cancelled the form.
     func pruneAttachmentOrphans() {
         let referenced = Set(state.transactions.flatMap { $0.attachments.map(\.fileName) })
-        AttachmentStore.pruneOrphans(keeping: referenced)
+        AttachmentStore.pruneOrphans(keeping: referenced.union(state.snapshotAttachmentFileNames))
     }
 
     // MARK: - Payment reminders
@@ -1126,6 +1136,28 @@ final class AppStore {
 
     // MARK: - Settings
 
+    var quickAddCategories: [TransactionCategory] {
+        let available = Dictionary(categories.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        var seen = Set<String>()
+        return state.settings.quickAddCategoryIDs.compactMap { id in
+            guard seen.insert(id).inserted else { return nil }
+            return available[id]
+        }
+    }
+
+    func setQuickAddCategory(_ id: String, isEnabled: Bool) {
+        guard categories.contains(where: { $0.id == id }) else { return }
+        var selection = state.settings.quickAddCategoryIDs
+        guard selection.contains(id) != isEnabled else { return }
+        if isEnabled {
+            selection.append(id)
+        } else {
+            selection.removeAll { $0 == id }
+        }
+        state.settings.quickAddCategoryIDs = selection
+        mutated()
+    }
+
     func updateSettings(
         currency: Currency? = nil,
         monthStartDay: Int? = nil,
@@ -1156,8 +1188,10 @@ final class AppStore {
 
     func prepareImport(from data: Data) throws -> PendingImport {
         let incoming = try persistence.decodeState(from: data)
+        try BackupImportService.validate(incoming)
         return PendingImport(
             state: incoming,
+            fingerprint: CSVImportService.fingerprint(data),
             incomingTransactionCount: incoming.transactions.count,
             incomingSeriesCount: incoming.recurringSeries.count,
             currentTransactionCount: state.transactions.count,
@@ -1167,64 +1201,34 @@ final class AppStore {
 
     // MARK: - CSV import
 
-    /// Adds entries read from another app, alongside what is already here.
-    /// Each tag becomes the matching category, or a new one of the same name.
-    /// A snapshot is written first so the import can be rolled back.
-    @discardableResult
-    func addImported(_ rows: [CSVImportRow]) -> Int {
-        _ = try? persistence.writeSnapshot(state, tag: "before-csv-import")
-
-        var byName: [String: String] = [:]
-        for category in allCategoriesInOrder {
-            byName[category.localizedName.lowercased()] = category.id
-            byName[category.name.lowercased()] = category.id
-            byName[category.id.lowercased()] = category.id
-        }
-
-        var created: [Transaction] = []
-        for row in rows {
-            let key = row.tag.lowercased()
-            let categoryID: String
-            if key.isEmpty {
-                categoryID = "other"
-            } else if let existing = byName[key] {
-                categoryID = existing
-            } else if let new = addCustomCategory(name: row.tag, icon: "", kind: .both) {
-                byName[key] = new.id
-                categoryID = new.id
-            } else {
-                categoryID = "other"
-            }
-
-            created.append(
-                Transaction(
-                    amount: row.amount,
-                    note: row.note,
-                    categoryID: categoryID,
-                    type: row.type,
-                    date: row.date,
-                    // The file's own currency is kept, never converted.
-                    currency: Currency(rawValue: row.currency) ?? mainCurrency
-                )
-            )
-        }
-
-        state.transactions.append(contentsOf: created)
-        mutated()
-        return created.count
+    func csvImportPlan(_ preview: CSVImportPreview) -> CSVImportPlan {
+        CSVImportService.plan(state: state, preview: preview, calendar: calendar)
     }
 
-    /// Replaces everything. Writes a snapshot of the current data first and
-    /// returns where it went, so the user has a way back.
+    func importCSV(_ preview: CSVImportPreview, mode: CSVImportMode) throws -> CSVImportResult {
+        guard !isPersistenceSuspended else { throw CSVImportFailure.unavailableStorage }
+        let result = try CSVImportService.perform(state: state, preview: preview, mode: mode,
+                                                  persistence: persistence, calendar: calendar)
+        state = result.state
+        mutated(persistChanges: false)
+        return result
+    }
+
+    func backupImportPlan(_ pending: PendingImport) throws -> BackupImportPlan {
+        try BackupImportService.plan(current: state, incoming: pending.state, fingerprint: pending.fingerprint, calendar: calendar)
+    }
+
     @discardableResult
-    func applyImport(_ pending: PendingImport) -> URL? {
-        let snapshot = try? persistence.writeSnapshot(state, tag: "before-import")
-        state = pending.state
-        state.pinUntaggedEntriesToMainCurrency()
+    func applyImport(_ pending: PendingImport, mode: CSVImportMode = .replaceAll) throws -> BackupImportResult {
+        guard !isPersistenceSuspended || mode == .replaceAll else { throw CSVImportFailure.unavailableStorage }
+        let result = try BackupImportService.perform(current: state, incoming: pending.state, mode: mode,
+                                                      fingerprint: pending.fingerprint, persistence: persistence, calendar: calendar)
+        state = result.state
         isPersistenceSuspended = false
-        mutated()
+        persistenceIssue = nil
+        mutated(persistChanges: false)
         materializeDueOccurrences()
-        return snapshot
+        return result
     }
 
     func resumePersistenceWithCurrentState() {
@@ -1268,21 +1272,26 @@ final class AppStore {
     // MARK: - Persistence plumbing
 
     /// Removes rows and cleans up any bill files they owned.
+    private func deleteUnreferencedAttachments(_ attachments: [Attachment]) {
+        let retained = Set(state.transactions.flatMap { $0.attachments.map { $0.fileName } }).union(state.snapshotAttachmentFileNames)
+        AttachmentStore.delete(attachments.filter { !retained.contains($0.fileName) })
+    }
+
     private func removeTransactions(where predicate: (Transaction) -> Bool) {
         let doomed = state.transactions.filter(predicate)
         guard !doomed.isEmpty else { return }
         state.transactions.removeAll(where: predicate)
-        AttachmentStore.delete(doomed.flatMap(\.attachments))
+        deleteUnreferencedAttachments(doomed.flatMap(\.attachments))
     }
 
-    private func mutated() {
+    private func mutated(persistChanges: Bool = true) {
         revision += 1
         occurrenceCache.removeAll(keepingCapacity: true)
         summaryCache.removeAll(keepingCapacity: true)
         categorySpendCache.removeAll(keepingCapacity: true)
         yearCache.removeAll(keepingCapacity: true)
         state.transactions.sort { $0.date > $1.date }
-        persist()
+        if persistChanges { persist() }
     }
 
     private func persist() {

@@ -13,6 +13,7 @@ struct ReminderEditorView: View {
 
     private let existing: PaymentReminder?
     private let currency: Currency
+    private let categories: [TransactionCategory]
     private let onSave: (PaymentReminder) -> Void
 
     @State private var title: String
@@ -26,10 +27,12 @@ struct ReminderEditorView: View {
     init(
         reminder: PaymentReminder?,
         currency: Currency,
+        categories: [TransactionCategory],
         onSave: @escaping (PaymentReminder) -> Void
     ) {
         self.existing = reminder
         self.currency = currency
+        self.categories = categories
         self.onSave = onSave
 
         _title = State(initialValue: reminder?.title ?? "")
@@ -75,7 +78,7 @@ struct ReminderEditorView: View {
 
                     Picker(selection: $categoryID) {
                         Text("None").tag(String?.none)
-                        ForEach(DefaultCategories.all) { category in
+                        ForEach(categories) { category in
                             Label(
                                 category.localizedName,
                                 systemImage: CategoryVisuals.symbolName(for: category)
@@ -159,5 +162,5 @@ struct ReminderEditorView: View {
 }
 
 #Preview {
-    ReminderEditorView(reminder: nil, currency: .azn) { _ in }
+    ReminderEditorView(reminder: nil, currency: .azn, categories: DefaultCategories.all) { _ in }
 }

@@ -71,7 +71,10 @@ struct CategoryEditorView: View {
                                     )
                             }
                             .buttonStyle(.plain)
-                            .accessibilityLabel(Text(candidate))
+                            .accessibilityLabel(Text(String(
+                                format: AppLocalization.string("Icon: %@", comment: "Category icon accessibility label"),
+                                AppLocalization.string("category.icon.\(candidate)", comment: "Category icon name")
+                            )))
                             .accessibilityAddTraits(isSelected ? [.isSelected] : [])
                         }
                     }

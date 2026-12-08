@@ -51,32 +51,23 @@ struct SettingsView: View {
         ) { result in
             viewModel.handleImportResult(result)
         }
-        .confirmationDialog(
-            "Replace all data?",
-            isPresented: importDialogBinding,
-            titleVisibility: .visible
-        ) {
-            Button("Replace everything", role: .destructive) {
-                viewModel.confirmImport()
-                Task { await syncReminders() }
-            }
-            Button("Cancel", role: .cancel) {
-                viewModel.cancelImport()
-            }
-        } message: {
-            Text(viewModel.importWarning)
+        .sheet(isPresented: Binding(
+            get: { viewModel.pendingImport != nil },
+            set: { if !$0 { viewModel.cancelImport() } }
+        ), onDismiss: {
+            viewModel.finishBackupPresentation()
+            Task { await syncReminders() }
+        }) {
+            BackupImportView(viewModel: viewModel)
         }
-        .alert(
-            "Add these entries?",
-            isPresented: Binding(
-                get: { viewModel.pendingCSV != nil },
-                set: { if !$0 { viewModel.pendingCSV = nil } }
-            )
-        ) {
-            Button("Add") { viewModel.confirmCSVImport() }
-            Button("Cancel", role: .cancel) { viewModel.pendingCSV = nil }
-        } message: {
-            Text(viewModel.csvSummary)
+        .sheet(isPresented: Binding(
+            get: { viewModel.pendingCSV != nil },
+            set: { if !$0 { viewModel.pendingCSV = nil } }
+        ), onDismiss: {
+            viewModel.finishCSVPresentation()
+            Task { await syncReminders() }
+        }) {
+            CSVImportView(viewModel: viewModel)
         }
         .alert("Error", isPresented: errorBinding) {
             Button("OK", role: .cancel) { viewModel.errorMessage = nil }
@@ -84,12 +75,25 @@ struct SettingsView: View {
             Text(viewModel.errorMessage ?? "")
         }
         .alert("Done", isPresented: infoBinding) {
+            if viewModel.lastImportSnapshotURL != nil {
+                Button("Undo import") { viewModel.prepareImportUndo() }
+            }
             Button("OK", role: .cancel) { viewModel.infoMessage = nil }
         } message: {
             Text(viewModel.infoMessage ?? "")
         }
         .task {
             await reminderScheduler.refreshAuthorizationStatus()
+            #if DEBUG
+            if QALaunch.isSeeding && QALaunch.route == "csv" {
+                let data = Data("date,amount,currency,tags,note\n2026-11-26,-5,AZN,Cafe,Coffee\n2026-11-26,-20,USD,Transport,Taxi\n".utf8)
+                if ProcessInfo.processInfo.arguments.contains("-qa-csv-repeated"),
+                   let preview = try? CSVImporter.preview(data: data) {
+                    _ = try? viewModel.store.importCSV(preview, mode: .newOnly)
+                }
+                try? viewModel.prepareCSVPreview(data: data)
+            }
+            #endif
         }
     }
 
@@ -180,6 +184,11 @@ struct SettingsView: View {
                 .onAppear { proxy.scrollTo(viewModel.homeStyle, anchor: .center) }
             }
             .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
+
+            NavigationLink(value: RootDestination.quickAddSettings) {
+                Label("Quick add", systemImage: "bolt")
+                    .frame(minHeight: AppTheme.minimumTapTarget)
+            }
         } header: {
             Text("Home page")
         }
@@ -239,6 +248,12 @@ struct SettingsView: View {
                 Label("Import from another app (CSV)", systemImage: "tablecells")
                     .frame(minHeight: AppTheme.minimumTapTarget)
             }
+            if viewModel.lastImportSnapshotURL != nil {
+                Button { viewModel.prepareImportUndo() } label: {
+                    Label("Undo import", systemImage: "arrow.uturn.backward")
+                        .frame(minHeight: AppTheme.minimumTapTarget)
+                }
+            }
         } header: {
             Text("Backup")
         } footer: {
@@ -249,7 +264,7 @@ struct SettingsView: View {
     private var backupFooterText: String {
         var text = viewModel.entryCountDescription + ". "
         text += AppLocalization.string(
-            "Importing replaces everything on this device, so the current data is saved as a file first.",
+            "For backups and CSV files, choose only new records, add all records or replace all data. A recovery backup is saved before importing.",
             comment: "Backup footer"
         )
         if viewModel.attachmentCount > 0 {
@@ -302,12 +317,6 @@ struct SettingsView: View {
         )
     }
 
-    private var importDialogBinding: Binding<Bool> {
-        Binding(
-            get: { viewModel.pendingImport != nil },
-            set: { if !$0 { viewModel.cancelImport() } }
-        )
-    }
 
     private var errorBinding: Binding<Bool> {
         Binding(
@@ -324,10 +333,38 @@ struct SettingsView: View {
     }
 }
 
+struct QuickAddSettingsView: View {
+    let store: AppStore
+
+    var body: some View {
+        List {
+            Section {
+                ForEach(store.categories) { category in
+                    Toggle(isOn: Binding(
+                        get: { store.state.settings.quickAddCategoryIDs.contains(category.id) },
+                        set: { store.setQuickAddCategory(category.id, isEnabled: $0) }
+                    )) {
+                        HStack {
+                            CategoryIconView(category: category, size: .medium)
+                            Text(category.localizedName)
+                        }
+                    }
+                }
+            } footer: {
+                Text("Choose which categories appear in Quick add on the home page.")
+            }
+        }
+        .listStyle(.insetGrouped)
+        .contentMargins(.bottom, AppTheme.tabBarClearance, for: .scrollContent)
+        .navigationTitle("Quick add")
+    }
+}
+
 /// Every category in one place: reorder, hide, edit, delete, add.
 struct CategoryManagerView: View {
     @Bindable var viewModel: SettingsViewModel
     @Environment(\.editMode) private var editMode
+    @State private var pendingDeletion: TransactionCategory?
 
     var body: some View {
         List {
@@ -396,6 +433,21 @@ struct CategoryManagerView: View {
             ToolbarItem(placement: .topBarTrailing) {
                 EditButton()
             }
+        }
+        .alert(
+            "Delete category?",
+            isPresented: Binding(
+                get: { pendingDeletion != nil },
+                set: { if !$0 { pendingDeletion = nil } }
+            ),
+            presenting: pendingDeletion
+        ) { category in
+            Button("Delete", role: .destructive) {
+                viewModel.deleteCategory(category)
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: { _ in
+            Text("Existing entries will be kept.")
         }
         .sheet(isPresented: $viewModel.isShowingCategoryEditor) {
             CategoryEditorView(
@@ -469,14 +521,8 @@ struct CategoryManagerView: View {
                 ? AppLocalization.string("hidden", comment: "Accessibility")
                 : AppLocalization.string("shown", comment: "Accessibility")
         )
-        .swipeActions(edge: .trailing) {
-            if category.isCustom {
-                Button(role: .destructive) {
-                    viewModel.deleteCustomCategory(category)
-                } label: {
-                    Label("Delete", systemImage: "trash")
-                }
-            }
+        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+            deleteButton(for: category)
 
             if viewModel.canHide(category) {
                 Button {
@@ -511,13 +557,15 @@ struct CategoryManagerView: View {
                 }
             }
 
-            if category.isCustom {
-                Button(role: .destructive) {
-                    viewModel.deleteCustomCategory(category)
-                } label: {
-                    Label("Delete", systemImage: "trash")
-                }
-            }
+            deleteButton(for: category)
+        }
+    }
+
+    private func deleteButton(for category: TransactionCategory) -> some View {
+        Button(role: .destructive) {
+            pendingDeletion = category
+        } label: {
+            Label("Delete", systemImage: "trash")
         }
     }
 }

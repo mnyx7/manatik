@@ -144,7 +144,7 @@ final class AppStatePersistence: AppStatePersisting {
 
     func writeSnapshot(_ state: AppState, tag: String) throws -> URL {
         let data = try encoder.encode(StateFile(state: state))
-        let url = directory.appendingPathComponent("muna-\(tag)-\(Self.timestamp()).json")
+        let url = directory.appendingPathComponent("muna-\(tag)-\(Self.timestamp())-\(UUID().uuidString).json")
         try data.write(to: url, options: .atomic)
         return url
     }
@@ -179,9 +179,13 @@ final class AppStatePersistence: AppStatePersisting {
         var customCategories: [TransactionCategory]
         var categoryOrder: [String]
         var hiddenCategoryIDs: Set<String>
+        var deletedDefaultCategoryIDs: Set<String>
         var savingsGoals: [SavingsGoal]
         var loans: [Loan]
         var feedbackNotes: [FeedbackNote]
+        var importedCSVFingerprints: Set<String>
+        var importedBackupFingerprints: Set<String>
+        var snapshotAttachmentFileNames: Set<String>
         var settings: AppSettings
 
         init(state: AppState) {
@@ -192,8 +196,12 @@ final class AppStatePersistence: AppStatePersisting {
             customCategories = state.customCategories
             categoryOrder = state.categoryOrder
             hiddenCategoryIDs = state.hiddenCategoryIDs
+            deletedDefaultCategoryIDs = state.deletedDefaultCategoryIDs
             savingsGoals = state.savingsGoals
             loans = state.loans
+            snapshotAttachmentFileNames = state.snapshotAttachmentFileNames
+            importedBackupFingerprints = state.importedBackupFingerprints
+            importedCSVFingerprints = state.importedCSVFingerprints
             feedbackNotes = state.feedbackNotes
             settings = state.settings
         }
@@ -210,9 +218,13 @@ final class AppStatePersistence: AppStatePersisting {
             customCategories = try container.decodeIfPresent([TransactionCategory].self, forKey: .customCategories) ?? []
             categoryOrder = try container.decodeIfPresent([String].self, forKey: .categoryOrder) ?? []
             hiddenCategoryIDs = try container.decodeIfPresent(Set<String>.self, forKey: .hiddenCategoryIDs) ?? []
+            deletedDefaultCategoryIDs = try container.decodeIfPresent(Set<String>.self, forKey: .deletedDefaultCategoryIDs) ?? []
             savingsGoals = try container.decodeIfPresent([SavingsGoal].self, forKey: .savingsGoals) ?? []
             loans = try container.decodeIfPresent([Loan].self, forKey: .loans) ?? []
             feedbackNotes = try container.decodeIfPresent([FeedbackNote].self, forKey: .feedbackNotes) ?? []
+            importedCSVFingerprints = try container.decodeIfPresent(Set<String>.self, forKey: .importedCSVFingerprints) ?? []
+            importedBackupFingerprints = try container.decodeIfPresent(Set<String>.self, forKey: .importedBackupFingerprints) ?? []
+            snapshotAttachmentFileNames = try container.decodeIfPresent(Set<String>.self, forKey: .snapshotAttachmentFileNames) ?? []
             settings = try container.decode(AppSettings.self, forKey: .settings)
         }
 
@@ -224,9 +236,13 @@ final class AppStatePersistence: AppStatePersisting {
                 customCategories: customCategories,
                 categoryOrder: categoryOrder,
                 hiddenCategoryIDs: hiddenCategoryIDs,
+                deletedDefaultCategoryIDs: deletedDefaultCategoryIDs,
                 savingsGoals: savingsGoals,
                 loans: loans,
                 feedbackNotes: feedbackNotes,
+                importedCSVFingerprints: importedCSVFingerprints,
+                importedBackupFingerprints: importedBackupFingerprints,
+                snapshotAttachmentFileNames: snapshotAttachmentFileNames,
                 settings: settings
             )
         }

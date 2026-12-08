@@ -24,6 +24,7 @@ struct CSVImportPreview {
     let rows: [CSVImportRow]
     /// 1-based line numbers that could not be read, for the summary.
     let skippedLines: [Int]
+    var fingerprint: String? = nil
 
     var firstDate: Date? { rows.map(\.date).min() }
     var lastDate: Date? { rows.map(\.date).max() }
@@ -86,7 +87,7 @@ enum CSVImporter {
         }
 
         guard !rows.isEmpty else { throw CSVImportError.noRows }
-        return CSVImportPreview(rows: rows, skippedLines: skipped)
+        return CSVImportPreview(rows: rows, skippedLines: skipped, fingerprint: CSVImportService.fingerprint(data))
     }
 
     // MARK: - Columns

@@ -101,12 +101,16 @@ struct HomeView: View {
 
     // MARK: - Quick add
 
+    @ViewBuilder
     private var quickAdd: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            sectionHeader(title: "Quick add", actionTitle: nil, action: nil)
+        let categories = store.quickAddCategories
+        if !categories.isEmpty {
+            VStack(alignment: .leading, spacing: 10) {
+                sectionHeader(title: "Quick add", actionTitle: nil, action: nil)
 
-            QuickAddBarView(categories: viewModel.quickAddCategories) { category in
-                viewModel.beginQuickAdd(category)
+                QuickAddBarView(categories: categories) { category in
+                    viewModel.beginQuickAdd(category)
+                }
             }
         }
     }

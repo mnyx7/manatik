@@ -232,3 +232,63 @@ partial transcript. Tapping it stops capture and waits for the final result,
 then opens the review form for a valid command. An invalid command, recognition
 error or finalization timeout keeps the voice screen open for correction.
 Cancel, backgrounding and manual entry clear any pending review request.
+
+## CSV import modes
+
+CSV import opens a preview with **Add only new entries** selected each time.
+**Add all entries** deliberately allows duplicates. **Replace all data** clears
+transactions, recurring series, goals, loans, reminders and category customizations;
+app settings and feedback notes stay. Replacement needs a separate confirmation
+and is unavailable when the CSV contains unreadable rows. JSON backup imports offer the same three choices; see below.
+
+New-only compares local calendar day, exact amount, currency, income/expense,
+resolved category and normalized note. Existing matching occurrences are consumed
+one at a time, preserving multiple identical purchases present in a file. Without
+source transaction IDs these are possible matches; Add all is available when a
+matching-looking transaction is actually new. This does not remove existing duplicates.
+
+SHA-256 of the file bytes detects an unchanged CSV even after renaming it. Import
+history persists with the budget and its JSON backups; older files default to an
+empty history. An already imported file adds nothing in new-only mode; Add all and
+Replace remain explicit options. Changed files are compared by row content/count.
+
+Every CSV import first requires a successful uniquely named backup, then saves a
+candidate state before publishing changes. Snapshot/save failures leave live data
+and import history unchanged. Receipt files referenced by the pre-replacement
+snapshot are retained during orphan cleanup. After import, the completion alert
+provides **Undo import**, which uses the existing backup-restore confirmation.
+Removed reminders are reconciled with local notifications after the preview closes.
+
+Run `python3 Scripts/test_csv_import.py` to check the production planner, commit
+service, file fingerprinting, backups, migration, multiplicity and failure cases.
+
+## JSON backup import modes
+
+JSON backups now open a preview with **Add only new entries** selected. New-only
+compares record IDs across transactions, series, goals, loans, reminders, custom
+categories and feedback notes. Existing records and current settings stay unchanged.
+A materialized recurring occurrence is also matched by series ID plus local day,
+so independently generated IDs for the same occurrence do not duplicate it.
+
+**Add all** copies transactions and their linked financial graph with fresh IDs.
+Equal custom categories are reused; conflicting category IDs are remapped along
+with transaction, series and reminder references. Orphan links are remapped too,
+so copies cannot accidentally contribute to an existing local goal or loan.
+Attachment references share files safely: deleting one copy retains files still
+used by another transaction or a recovery snapshot. JSON contains no image/PDF
+bytes; files missing on another device remain unavailable.
+
+**Replace all** restores the full source state and budget settings after a separate
+confirmation and successful recovery snapshot. The import saves its candidate
+state before publishing it. Repeat-file fingerprints persist in the budget and
+backups, with defaults for older versions. Undo CSV imports now uses this full
+restore path explicitly, and **Undo import** is available after either format.
+
+Merging preserves explicit transaction currencies. Goals, loans and reminder
+amounts are implicitly in the main currency, so a backup with a different main
+currency requires Replace all when it contains those amounts/links. This prevents
+silently relabeling money. Duplicate IDs inside a backup are rejected before writes.
+
+`python3 Scripts/test_csv_import.py` runs both CSV and JSON import checks, including
+identity preservation, graph remapping, recurring occurrences, currency protection,
+legacy metadata, failed storage and recovery snapshots.

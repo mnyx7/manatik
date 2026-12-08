@@ -172,9 +172,12 @@ struct IllustratedHomeView: View {
     /// missing here.
     private var belowTheShelves: some View {
         VStack(alignment: .leading, spacing: 18) {
-            sectionTitle("Quick add")
-            QuickAddBarView(categories: viewModel.quickAddCategories) { category in
-                viewModel.beginQuickAdd(category)
+            let categories = store.quickAddCategories
+            if !categories.isEmpty {
+                sectionTitle("Quick add")
+                QuickAddBarView(categories: categories) { category in
+                    viewModel.beginQuickAdd(category)
+                }
             }
 
             HStack {
@@ -327,9 +330,9 @@ struct IllustratedHomeView: View {
 
     private var monthText: String {
         let formatter = DateFormatter()
-        formatter.locale = .current
+        formatter.locale = AppLocalization.locale
         formatter.setLocalizedDateFormatFromTemplate("LLL")
-        return formatter.string(from: store.periodAnchorDate).uppercased()
+        return formatter.string(from: store.periodAnchorDate).uppercased(with: AppLocalization.locale)
     }
 
     private var dayText: String {
@@ -531,12 +534,12 @@ private struct BalanceObject: View {
             .overlay(RoundedRectangle(cornerRadius: 34 * s).strokeBorder(palette.ink, lineWidth: 4 * s))
         case .poster:
             VStack(spacing: 8 * s) {
-                Text(greeting.uppercased()).font(HomeType.caps(20 * s)).tracking(4 * s).opacity(0.7)
+                Text(greeting.uppercased(with: AppLocalization.locale)).font(HomeType.caps(20 * s)).tracking(4 * s).opacity(0.7)
                 Text(amount)
                     .font(HomeType.serif(112 * s))
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
-                Text(caption.uppercased()).font(HomeType.caps(22 * s)).tracking(5 * s)
+                Text(caption.uppercased(with: AppLocalization.locale)).font(HomeType.caps(22 * s)).tracking(5 * s)
             }
             .foregroundStyle(palette.ink)
             .frame(maxWidth: .infinity, maxHeight: .infinity)

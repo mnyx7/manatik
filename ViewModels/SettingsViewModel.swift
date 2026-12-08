@@ -26,9 +26,16 @@ final class SettingsViewModel {
 
     /// Read from another app's CSV but not yet added.
     var pendingCSV: CSVImportPreview?
+    var csvImportMode: CSVImportMode = .newOnly
+    var csvErrorMessage: String?
+    private var csvCompletionMessage: String?
+    var lastImportSnapshotURL: URL?
 
     /// Decoded but not yet applied, so the view can state what will be replaced.
     var pendingImport: PendingImport?
+    var backupImportMode: CSVImportMode = .newOnly
+    var backupImportError: String?
+    private var backupCompletionMessage: String?
 
     var infoMessage: String?
     var errorMessage: String?
@@ -169,8 +176,8 @@ final class SettingsViewModel {
         store.updateCustomCategory(id: id, name: name, icon: icon, kind: kind)
     }
 
-    func deleteCustomCategory(_ category: TransactionCategory) {
-        store.deleteCustomCategory(id: category.id)
+    func deleteCategory(_ category: TransactionCategory) {
+        store.deleteCategory(id: category.id)
     }
 
     // MARK: - Reminders
@@ -220,13 +227,20 @@ final class SettingsViewModel {
             defer {
                 if didAccess { url.stopAccessingSecurityScopedResource() }
             }
-            pendingCSV = try CSVImporter.preview(data: try Data(contentsOf: url))
+            try prepareCSVPreview(data: Data(contentsOf: url))
         } catch {
             errorMessage = String(
                 format: AppLocalization.string("Import failed: %@", comment: "Error"),
                 error.localizedDescription
             )
         }
+    }
+
+    func prepareCSVPreview(data: Data) throws {
+        let preview = try CSVImporter.preview(data: data)
+        csvImportMode = .newOnly
+        csvErrorMessage = nil
+        pendingCSV = preview
     }
 
     /// The question shown before adding: how many, which dates, what is new.
@@ -262,18 +276,33 @@ final class SettingsViewModel {
                 preview.skippedLines.count
             ))
         }
-        parts.append(AppLocalization.string("Your current entries stay as they are.", comment: "CSV import summary"))
         return parts.joined(separator: "\n\n")
     }
 
+    var csvPlan: CSVImportPlan? { pendingCSV.map { store.csvImportPlan($0) } }
+
     func confirmCSVImport() {
         guard let preview = pendingCSV else { return }
-        let added = store.addImported(preview.rows)
-        pendingCSV = nil
-        infoMessage = String(
-            format: AppLocalization.string("Added %d entries.", comment: "Confirmation"),
-            added
-        )
+        do {
+            let result = try store.importCSV(preview, mode: csvImportMode)
+            lastImportSnapshotURL = result.snapshot
+            csvCompletionMessage = String(format: AppLocalization.string("Imported %1$d entries. Skipped %2$d matches. Backup: %3$@.", comment: "CSV result"), result.added, result.skipped, result.snapshot.lastPathComponent)
+            pendingCSV = nil
+            csvErrorMessage = nil
+        } catch { csvErrorMessage = error.localizedDescription }
+    }
+
+    func prepareImportUndo() {
+        guard let url = lastImportSnapshotURL else { return }
+        do {
+            pendingImport = try store.prepareImport(from: Data(contentsOf: url))
+            backupImportMode = .replaceAll
+            backupImportError = nil
+        } catch { errorMessage = error.localizedDescription }
+    }
+
+    func finishCSVPresentation() {
+        if let message = csvCompletionMessage { infoMessage = message; csvCompletionMessage = nil }
     }
 
     func prepareExport() {
@@ -320,6 +349,8 @@ final class SettingsViewModel {
                 }
                 let data = try Data(contentsOf: url)
                 pendingImport = try store.prepareImport(from: data)
+                backupImportMode = .newOnly
+                backupImportError = nil
             } catch {
                 errorMessage = String(
                     format: AppLocalization.string("Import failed: %@", comment: "Error"),
@@ -335,37 +366,30 @@ final class SettingsViewModel {
         }
     }
 
-    var importWarning: String {
-        guard let pending = pendingImport else { return "" }
-        return String(
-            format: AppLocalization.string(
-                "This replaces everything on this device: %1$d entries and %2$d repeating entries will be removed and replaced with %3$d entries and %4$d repeating entries.",
-                comment: "Import warning"
-            ),
-            pending.currentTransactionCount,
-            pending.currentSeriesCount,
-            pending.incomingTransactionCount,
-            pending.incomingSeriesCount
-        )
+    var backupRequiresReplacement: Bool {
+        guard let pendingImport else { return false }
+        return BackupImportService.requiresReplacement(current: store.state, incoming: pendingImport.state)
+    }
+
+    var backupPlan: BackupImportPlan? {
+        guard let pendingImport else { return nil }
+        return try? store.backupImportPlan(pendingImport)
     }
 
     func confirmImport() {
         guard let pending = pendingImport else { return }
-        let snapshot = store.applyImport(pending)
-        pendingImport = nil
-        monthStartDayInput = String(store.state.settings.monthStartDay)
+        do {
+            let result = try store.applyImport(pending, mode: backupImportMode)
+            lastImportSnapshotURL = result.snapshot
+            backupCompletionMessage = String(format: AppLocalization.string("Backup imported. Added %1$d transactions and %2$d other records. Recovery backup: %3$@.", comment: "Backup result"), result.addedTransactions, result.addedOtherRecords, result.snapshot.lastPathComponent)
+            pendingImport = nil
+            backupImportError = nil
+            monthStartDayInput = String(store.state.settings.monthStartDay)
+        } catch { backupImportError = error.localizedDescription }
+    }
 
-        if let snapshot {
-            infoMessage = String(
-                format: AppLocalization.string(
-                    "Backup imported. Your previous data was saved as %@ in the app's Documents folder.",
-                    comment: "Confirmation"
-                ),
-                snapshot.lastPathComponent
-            )
-        } else {
-            infoMessage = AppLocalization.string("Backup imported.", comment: "Confirmation")
-        }
+    func finishBackupPresentation() {
+        if let message = backupCompletionMessage { infoMessage = message; backupCompletionMessage = nil }
     }
 
     func cancelImport() {

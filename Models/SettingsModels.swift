@@ -89,6 +89,7 @@ struct AppSettings: Codable, Hashable {
     var homeStyle: HomeStyle
     /// Masks every amount, for using the app where others can see the screen.
     var hidesAmounts: Bool
+    var quickAddCategoryIDs: [String]
 
     static let `default` = AppSettings(
         currency: .azn,
@@ -98,6 +99,7 @@ struct AppSettings: Codable, Hashable {
 
     enum CodingKeys: String, CodingKey {
         case currency, monthStartDay, showsRecentCategoriesFirst, homeStyle, hidesAmounts
+        case quickAddCategoryIDs
     }
 
     init(
@@ -105,13 +107,15 @@ struct AppSettings: Codable, Hashable {
         monthStartDay: Int,
         showsRecentCategoriesFirst: Bool = true,
         homeStyle: HomeStyle = .classic,
-        hidesAmounts: Bool = false
+        hidesAmounts: Bool = false,
+        quickAddCategoryIDs: [String] = DefaultCategories.quickAddCategoryIDs
     ) {
         self.currency = currency
         self.monthStartDay = monthStartDay
         self.showsRecentCategoriesFirst = showsRecentCategoriesFirst
         self.homeStyle = homeStyle
         self.hidesAmounts = hidesAmounts
+        self.quickAddCategoryIDs = quickAddCategoryIDs
     }
 
     init(from decoder: Decoder) throws {
@@ -126,6 +130,8 @@ struct AppSettings: Codable, Hashable {
         // Classic instead of failing the whole settings decode.
         homeStyle = (try? container.decodeIfPresent(HomeStyle.self, forKey: .homeStyle)) ?? .classic
         hidesAmounts = try container.decodeIfPresent(Bool.self, forKey: .hidesAmounts) ?? false
+        quickAddCategoryIDs = try container.decodeIfPresent([String].self, forKey: .quickAddCategoryIDs)
+            ?? DefaultCategories.quickAddCategoryIDs
     }
 
     mutating func normalize() {
@@ -160,6 +166,9 @@ struct FeedbackNote: Identifiable, Codable, Hashable {
 }
 
 struct AppState: Codable, Hashable {
+    var importedCSVFingerprints: Set<String>
+    var importedBackupFingerprints: Set<String>
+    var snapshotAttachmentFileNames: Set<String>
     var transactions: [Transaction]
     var recurringSeries: [RecurringSeries]
     var paymentReminders: [PaymentReminder]
@@ -170,6 +179,7 @@ struct AppState: Codable, Hashable {
     /// Categories kept out of the pickers without deleting them. Entries that
     /// already use one still resolve it.
     var hiddenCategoryIDs: Set<String>
+    var deletedDefaultCategoryIDs: Set<String>
     var savingsGoals: [SavingsGoal]
     var loans: [Loan]
     var feedbackNotes: [FeedbackNote]
@@ -188,21 +198,52 @@ struct AppState: Codable, Hashable {
         customCategories: [TransactionCategory] = [],
         categoryOrder: [String] = [],
         hiddenCategoryIDs: Set<String> = [],
+        deletedDefaultCategoryIDs: Set<String> = [],
         savingsGoals: [SavingsGoal] = [],
         loans: [Loan] = [],
         feedbackNotes: [FeedbackNote] = [],
+        importedCSVFingerprints: Set<String> = [],
+        importedBackupFingerprints: Set<String> = [],
+        snapshotAttachmentFileNames: Set<String> = [],
         settings: AppSettings
     ) {
+        self.snapshotAttachmentFileNames = snapshotAttachmentFileNames
+        self.importedBackupFingerprints = importedBackupFingerprints
+        self.importedCSVFingerprints = importedCSVFingerprints
         self.transactions = transactions
         self.recurringSeries = recurringSeries
         self.paymentReminders = paymentReminders
         self.customCategories = customCategories
         self.categoryOrder = categoryOrder
         self.hiddenCategoryIDs = hiddenCategoryIDs
+        self.deletedDefaultCategoryIDs = deletedDefaultCategoryIDs
         self.savingsGoals = savingsGoals
         self.loans = loans
         self.feedbackNotes = feedbackNotes
         self.settings = settings
+    }
+
+    enum CodingKeys: String, CodingKey {
+        case transactions, recurringSeries, paymentReminders, customCategories, categoryOrder, hiddenCategoryIDs
+        case deletedDefaultCategoryIDs, savingsGoals, loans, feedbackNotes, importedCSVFingerprints, settings
+        case snapshotAttachmentFileNames, importedBackupFingerprints
+    }
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        transactions = try c.decodeIfPresent([Transaction].self, forKey: .transactions) ?? []
+        recurringSeries = try c.decodeIfPresent([RecurringSeries].self, forKey: .recurringSeries) ?? []
+        paymentReminders = try c.decodeIfPresent([PaymentReminder].self, forKey: .paymentReminders) ?? []
+        customCategories = try c.decodeIfPresent([TransactionCategory].self, forKey: .customCategories) ?? []
+        categoryOrder = try c.decodeIfPresent([String].self, forKey: .categoryOrder) ?? []
+        hiddenCategoryIDs = try c.decodeIfPresent(Set<String>.self, forKey: .hiddenCategoryIDs) ?? []
+        deletedDefaultCategoryIDs = try c.decodeIfPresent(Set<String>.self, forKey: .deletedDefaultCategoryIDs) ?? []
+        savingsGoals = try c.decodeIfPresent([SavingsGoal].self, forKey: .savingsGoals) ?? []
+        loans = try c.decodeIfPresent([Loan].self, forKey: .loans) ?? []
+        feedbackNotes = try c.decodeIfPresent([FeedbackNote].self, forKey: .feedbackNotes) ?? []
+        importedCSVFingerprints = try c.decodeIfPresent(Set<String>.self, forKey: .importedCSVFingerprints) ?? []
+        importedBackupFingerprints = try c.decodeIfPresent(Set<String>.self, forKey: .importedBackupFingerprints) ?? []
+        snapshotAttachmentFileNames = try c.decodeIfPresent(Set<String>.self, forKey: .snapshotAttachmentFileNames) ?? []
+        settings = try c.decode(AppSettings.self, forKey: .settings)
     }
 
     var isEmpty: Bool {

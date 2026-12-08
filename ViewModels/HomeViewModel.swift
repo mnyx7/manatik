@@ -44,10 +44,6 @@ final class HomeViewModel {
     var isShowingLoanEditor = false
     var editingLoan: Loan?
 
-    var quickAddCategories: [TransactionCategory] {
-        DefaultCategories.quickAddCategoryIDs.map { DefaultCategories.category(for: $0) }
-    }
-
     /// The range actually being browsed. An explicit date filter wins over the
     /// selected period, so a range outside the current month returns its real
     /// contents instead of nothing.
