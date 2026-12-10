@@ -106,6 +106,36 @@ let oldBackupState = try disk.decodeState(from: JSONSerialization.data(withJSONO
 precondition(oldBackupState.importedBackupFingerprints.isEmpty && oldBackupState.transactions.count == copied.state.transactions.count)
 print("PASS backup history persists, old backups decode, and failed imports publish nothing")
 
+var mixedEntries = backup
+mixedEntries.transactions.append(Transaction(
+    amount: scheduled.amount, note: "Next payment", categoryID: custom.id,
+    type: .expense, date: date.addingTimeInterval(86_400), seriesID: series.id, currency: .azn
+))
+var ordinaryEntries = mixedEntries
+ordinaryEntries.transactions = [contribution, payment]
+
+let mixedExport = try disk.exportData(from: mixedEntries)
+let ordinaryExport = try disk.exportData(from: ordinaryEntries)
+for (state, data, expected) in [(mixedEntries, mixedExport, 2), (ordinaryEntries, ordinaryExport, 0)] {
+    let file = try JSONSerialization.jsonObject(with: data) as! [String: Any]
+    let entries = file["transactions"] as! [[String: Any]]
+    precondition(entries.count == state.transactions.count)
+    precondition(state.repeatingEntryCount == expected)
+    precondition(state.repeatingEntryCount == entries.count { $0["seriesID"] is String })
+}
+print("PASS export summary: two entries from one schedule, zero with no materialized repeats")
+
+for (data, expected) in [(mixedExport, 2), (ordinaryExport, 0)] {
+    let incoming = try disk.decodeState(from: data)
+    precondition(incoming.repeatingEntryCount == expected)
+    let restored = try BackupImportService.perform(
+        current: mixedEntries, incoming: incoming, mode: .replaceAll, fingerprint: "summary-check",
+        persistence: backupStore, calendar: calendar
+    )
+    precondition(restored.state.repeatingEntryCount == expected)
+}
+print("PASS import summary uses the selected backup: two repeating entries or zero")
+
 var invalidAttachment = backup
 invalidAttachment.transactions[0].attachments[0].fileName = "../manatik-state.json"
 do { try BackupImportService.validate(invalidAttachment); fatalError("Unsafe attachment path") }

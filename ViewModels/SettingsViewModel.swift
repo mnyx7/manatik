@@ -83,11 +83,11 @@ final class SettingsViewModel {
 
     var customCategories: [TransactionCategory] { store.state.customCategories }
 
-    var entryCountDescription: String {
+    func entryCountDescription(for state: AppState) -> String {
         String(
             format: AppLocalization.string("%1$d entries, %2$d repeating", comment: "Settings summary"),
-            store.state.transactions.count,
-            store.state.recurringSeries.count
+            state.transactions.count,
+            state.repeatingEntryCount
         )
     }
 

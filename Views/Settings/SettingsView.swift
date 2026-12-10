@@ -308,7 +308,7 @@ struct SettingsView: View {
     }
 
     private var backupFooterText: String {
-        var text = viewModel.entryCountDescription + ". "
+        var text = viewModel.entryCountDescription(for: viewModel.store.state) + ". "
         text += AppLocalization.string(
             "For backups and CSV files, choose only new records, add all records or replace all data. A recovery backup is saved before importing.",
             comment: "Backup footer"

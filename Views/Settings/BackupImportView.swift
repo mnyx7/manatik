@@ -26,6 +26,7 @@ struct BackupImportView: View {
                 if let pending = viewModel.pendingImport, let plan = viewModel.backupPlan {
                     if plan.alreadyImported { Section { Label("This file was already imported.", systemImage: "checkmark.circle") } }
                     Section("Preview") {
+                        Text(viewModel.entryCountDescription(for: pending.state))
                         LabeledContent("New entries", value: "\(plan.newTransactions)")
                         LabeledContent("Possible matches", value: "\(plan.matchingTransactions)")
                         LabeledContent("New goals, loans and other records", value: "\(plan.newOtherRecords)")

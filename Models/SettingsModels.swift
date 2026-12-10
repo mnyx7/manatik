@@ -258,6 +258,10 @@ struct AppState: Codable, Hashable {
         transactions.isEmpty && recurringSeries.isEmpty
     }
 
+    var repeatingEntryCount: Int {
+        transactions.count { $0.seriesID != nil }
+    }
+
     /// Files from before entries had their own currency were all in the one
     /// Settings currency, so that is what their entries are pinned to. After
     /// this, changing the Settings currency no longer relabels old entries.
