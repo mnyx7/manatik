@@ -14,6 +14,7 @@ struct TransactionFormView: View {
     }
 
     @Environment(\.dismiss) private var dismiss
+    @AppStorage("showsRepeatInAddTransaction") private var showsRepeatInAddTransaction = true
     @State private var viewModel: TransactionFormViewModel
     @FocusState private var focusedField: Field?
 
@@ -53,7 +54,7 @@ struct TransactionFormView: View {
                     amountCard
                     categoryCard
 
-                    if viewModel.canEditRecurrence {
+                    if viewModel.canEditRecurrence && (!viewModel.isAdding || showsRepeatInAddTransaction) {
                         repeatCard
                     }
 

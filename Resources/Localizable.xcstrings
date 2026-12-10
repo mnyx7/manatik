@@ -9452,6 +9452,22 @@
         }
       }
     },
+    "Show Repeat in Add Transaction" : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Əməliyyat əlavə edərkən təkrarı göstər"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показывать повтор при добавлении операции"
+          }
+        }
+      }
+    },
     "Show this period" : {
       "extractionState" : "manual",
       "localizations" : {

@@ -11,6 +11,7 @@ import UIKit
 
 struct SettingsView: View {
     @Environment(ReminderScheduler.self) private var reminderScheduler
+    @AppStorage("showsRepeatInAddTransaction") private var showsRepeatInAddTransaction = true
     @State var viewModel: SettingsViewModel
 
     @FocusState private var isStartDayFocused: Bool
@@ -166,6 +167,8 @@ struct SettingsView: View {
                     .font(.caption)
                     .foregroundStyle(AppTheme.expenseAccent)
             }
+
+            Toggle("Show Repeat in Add Transaction", isOn: $showsRepeatInAddTransaction)
         } header: {
             Text("General")
         } footer: {
