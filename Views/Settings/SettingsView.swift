@@ -7,6 +7,7 @@
 
 import SwiftUI
 import UniformTypeIdentifiers
+import UIKit
 
 struct SettingsView: View {
     @Environment(ReminderScheduler.self) private var reminderScheduler
@@ -14,6 +15,9 @@ struct SettingsView: View {
 
     @FocusState private var isStartDayFocused: Bool
     @State private var isShowingCurrencyPicker = false
+    @State private var filePicker: BackupFilePicker.Operation?
+    @State private var filePickerResult: BackupFilePicker.Selection?
+    @State private var temporaryExportURL: URL?
 
     var body: some View {
         Form {
@@ -35,21 +39,11 @@ struct SettingsView: View {
                 Button("Done") { isStartDayFocused = false }
             }
         }
-        .fileExporter(
-            isPresented: $viewModel.isShowingExporter,
-            document: viewModel.exportDocument,
-            contentType: .json,
-            defaultFilename: "muna-backup"
-        ) { result in
-            viewModel.handleExportResult(result)
-        }
-        .fileImporter(
-            isPresented: $viewModel.isShowingImporter,
-            allowedContentTypes: viewModel.importKind == .csv
-                ? [.commaSeparatedText, .tabSeparatedText, .plainText]
-                : [.json]
-        ) { result in
-            viewModel.handleImportResult(result)
+        .sheet(item: $filePicker, onDismiss: finishFilePicker) { operation in
+            BackupFilePicker(operation: operation) { selection in
+                filePickerResult = selection
+                filePicker = nil
+            }
         }
         .sheet(isPresented: Binding(
             get: { viewModel.pendingImport != nil },
@@ -68,19 +62,6 @@ struct SettingsView: View {
             Task { await syncReminders() }
         }) {
             CSVImportView(viewModel: viewModel)
-        }
-        .alert("Error", isPresented: errorBinding) {
-            Button("OK", role: .cancel) { viewModel.errorMessage = nil }
-        } message: {
-            Text(viewModel.errorMessage ?? "")
-        }
-        .alert("Done", isPresented: infoBinding) {
-            if viewModel.lastImportSnapshotURL != nil {
-                Button("Undo import") { viewModel.prepareImportUndo() }
-            }
-            Button("OK", role: .cancel) { viewModel.infoMessage = nil }
-        } message: {
-            Text(viewModel.infoMessage ?? "")
         }
         .task {
             await reminderScheduler.refreshAuthorizationStatus()
@@ -229,27 +210,34 @@ struct SettingsView: View {
     private var backupSection: some View {
         Section {
             Button {
-                viewModel.prepareExport()
+                clearBackupFeedback()
+                if let url = viewModel.prepareExport() {
+                    temporaryExportURL = url
+                    filePicker = .export(url)
+                }
             } label: {
                 Label("Export a backup", systemImage: "square.and.arrow.up")
                     .frame(minHeight: AppTheme.minimumTapTarget)
             }
 
             Button {
-                viewModel.beginBackupImport()
+                openImport(.backup)
             } label: {
                 Label("Import a backup", systemImage: "square.and.arrow.down")
                     .frame(minHeight: AppTheme.minimumTapTarget)
             }
 
             Button {
-                viewModel.beginCSVImport()
+                openImport(.csv)
             } label: {
                 Label("Import from another app (CSV)", systemImage: "tablecells")
                     .frame(minHeight: AppTheme.minimumTapTarget)
             }
             if viewModel.lastImportSnapshotURL != nil {
-                Button { viewModel.prepareImportUndo() } label: {
+                Button {
+                    clearBackupFeedback()
+                    viewModel.prepareImportUndo()
+                } label: {
                     Label("Undo import", systemImage: "arrow.uturn.backward")
                         .frame(minHeight: AppTheme.minimumTapTarget)
                 }
@@ -257,6 +245,12 @@ struct SettingsView: View {
         } header: {
             Text("Backup")
         } footer: {
+            if let error = viewModel.errorMessage {
+                Text(error).foregroundStyle(.red)
+            }
+            if let info = viewModel.infoMessage {
+                Text(info)
+            }
             Text(backupFooterText)
         }
     }
@@ -318,18 +312,110 @@ struct SettingsView: View {
     }
 
 
-    private var errorBinding: Binding<Bool> {
-        Binding(
-            get: { viewModel.errorMessage != nil },
-            set: { if !$0 { viewModel.errorMessage = nil } }
-        )
+    private func clearBackupFeedback() {
+        viewModel.infoMessage = nil
+        viewModel.errorMessage = nil
     }
 
-    private var infoBinding: Binding<Bool> {
-        Binding(
-            get: { viewModel.infoMessage != nil },
-            set: { if !$0 { viewModel.infoMessage = nil } }
-        )
+    private func openImport(_ kind: SettingsViewModel.ImportKind) {
+        clearBackupFeedback()
+        filePicker = .importFile(kind)
+    }
+
+    private func finishFilePicker() {
+        let result = filePickerResult
+        filePickerResult = nil
+        if let url = temporaryExportURL {
+            try? FileManager.default.removeItem(at: url.deletingLastPathComponent())
+            temporaryExportURL = nil
+        }
+
+        switch result {
+        case .imported(let kind, let data):
+            viewModel.handleImportResult(data, kind: kind)
+        case .exported(let url):
+            viewModel.handleExportResult(url: url)
+        case nil:
+            break
+        }
+    }
+}
+
+private struct BackupFilePicker: UIViewControllerRepresentable {
+    enum Operation: Identifiable {
+        case importFile(SettingsViewModel.ImportKind)
+        case export(URL)
+
+        var id: String {
+            switch self {
+            case .importFile(.backup): "backup"
+            case .importFile(.csv): "csv"
+            case .export(let url): url.absoluteString
+            }
+        }
+    }
+
+    enum Selection {
+        case imported(SettingsViewModel.ImportKind, Result<Data, Error>)
+        case exported(URL)
+    }
+
+    let operation: Operation
+    let onSelection: (Selection?) -> Void
+
+    func makeUIViewController(context: Context) -> UIDocumentPickerViewController {
+        let controller: UIDocumentPickerViewController
+        switch operation {
+        case .importFile(let kind):
+            let types: [UTType] = kind == .csv
+                ? [.commaSeparatedText, .tabSeparatedText, .plainText]
+                : [.json]
+            controller = UIDocumentPickerViewController(forOpeningContentTypes: types)
+        case .export(let url):
+            controller = UIDocumentPickerViewController(forExporting: [url], asCopy: true)
+        }
+        controller.delegate = context.coordinator
+        return controller
+    }
+
+    func updateUIViewController(_ controller: UIDocumentPickerViewController, context: Context) {}
+
+    func makeCoordinator() -> Coordinator {
+        Coordinator(operation: operation, onSelection: onSelection)
+    }
+
+    final class Coordinator: NSObject, UIDocumentPickerDelegate {
+        let operation: Operation
+        let onSelection: (Selection?) -> Void
+
+        init(operation: Operation, onSelection: @escaping (Selection?) -> Void) {
+            self.operation = operation
+            self.onSelection = onSelection
+        }
+
+        func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
+            onSelection(nil)
+        }
+
+        func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
+            guard let url = urls.first else {
+                onSelection(nil)
+                return
+            }
+
+            switch operation {
+            case .importFile(let kind):
+                // Read while the document picker still grants access to this URL.
+                let data = Result {
+                    let didAccess = url.startAccessingSecurityScopedResource()
+                    defer { if didAccess { url.stopAccessingSecurityScopedResource() } }
+                    return try Data(contentsOf: url)
+                }
+                onSelection(.imported(kind, data))
+            case .export:
+                onSelection(.exported(url))
+            }
+        }
     }
 }
 
@@ -522,43 +608,34 @@ struct CategoryManagerView: View {
                 : AppLocalization.string("shown", comment: "Accessibility")
         )
         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+            editButton(for: category)
+            visibilityButton(for: category, hidden: hidden)
             deleteButton(for: category)
-
-            if viewModel.canHide(category) {
-                Button {
-                    viewModel.setHidden(category, hidden: !hidden)
-                } label: {
-                    Label(
-                        hidden ? "Show" : "Hide",
-                        systemImage: hidden ? "eye" : "eye.slash"
-                    )
-                }
-                .tint(.secondary)
-            }
         }
         .contextMenu {
-            if category.isCustom {
-                Button {
-                    viewModel.editingCategory = category
-                    viewModel.isShowingCategoryEditor = true
-                } label: {
-                    Label("Edit", systemImage: "pencil")
-                }
-            }
-
-            if viewModel.canHide(category) {
-                Button {
-                    viewModel.setHidden(category, hidden: !hidden)
-                } label: {
-                    Label(
-                        hidden ? "Show in pickers" : "Hide from pickers",
-                        systemImage: hidden ? "eye" : "eye.slash"
-                    )
-                }
-            }
-
+            editButton(for: category)
+            visibilityButton(for: category, hidden: hidden)
             deleteButton(for: category)
         }
+    }
+
+    private func editButton(for category: TransactionCategory) -> some View {
+        Button {
+            viewModel.editingCategory = category
+            viewModel.isShowingCategoryEditor = true
+        } label: {
+            Label("Edit", systemImage: "pencil")
+        }
+        .tint(.accentColor)
+    }
+
+    private func visibilityButton(for category: TransactionCategory, hidden: Bool) -> some View {
+        Button {
+            viewModel.setHidden(category, hidden: !hidden)
+        } label: {
+            Label(hidden ? "Show" : "Hide", systemImage: hidden ? "eye" : "eye.slash")
+        }
+        .tint(.secondary)
     }
 
     private func deleteButton(for category: TransactionCategory) -> some View {

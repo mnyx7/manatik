@@ -16,13 +16,7 @@ final class SettingsViewModel {
     /// write no longer happens on every keystroke.
     var monthStartDayInput: String
 
-    var isShowingExporter = false
-    var isShowingImporter = false
-    var exportDocument: AppBackupDocument?
-
-    /// The one file importer serves both kinds; SwiftUI drops a second one.
     enum ImportKind { case backup, csv }
-    var importKind: ImportKind = .backup
 
     /// Read from another app's CSV but not yet added.
     var pendingCSV: CSVImportPreview?
@@ -141,10 +135,6 @@ final class SettingsViewModel {
         store.isCategoryHidden(category.id)
     }
 
-    func canHide(_ category: TransactionCategory) -> Bool {
-        store.canHideCategory(category.id)
-    }
-
     func setHidden(_ category: TransactionCategory, hidden: Bool) {
         store.setCategoryHidden(category.id, hidden: hidden)
     }
@@ -173,7 +163,7 @@ final class SettingsViewModel {
     }
 
     func saveCategoryEdit(id: String, name: String, icon: String, kind: CategoryKind) {
-        store.updateCustomCategory(id: id, name: name, icon: icon, kind: kind)
+        store.updateCategory(id: id, name: name, icon: icon, kind: kind)
     }
 
     func deleteCategory(_ category: TransactionCategory) {
@@ -209,32 +199,6 @@ final class SettingsViewModel {
     }
 
     // MARK: - Backup
-
-    func beginBackupImport() {
-        importKind = .backup
-        isShowingImporter = true
-    }
-
-    func beginCSVImport() {
-        importKind = .csv
-        isShowingImporter = true
-    }
-
-    private func handleCSVResult(_ result: Result<URL, Error>) {
-        do {
-            let url = try result.get()
-            let didAccess = url.startAccessingSecurityScopedResource()
-            defer {
-                if didAccess { url.stopAccessingSecurityScopedResource() }
-            }
-            try prepareCSVPreview(data: Data(contentsOf: url))
-        } catch {
-            errorMessage = String(
-                format: AppLocalization.string("Import failed: %@", comment: "Error"),
-                error.localizedDescription
-            )
-        }
-    }
 
     func prepareCSVPreview(data: Data) throws {
         let preview = try CSVImporter.preview(data: data)
@@ -305,60 +269,44 @@ final class SettingsViewModel {
         if let message = csvCompletionMessage { infoMessage = message; csvCompletionMessage = nil }
     }
 
-    func prepareExport() {
+    func prepareExport() -> URL? {
+        let directory = FileManager.default.temporaryDirectory
+            .appendingPathComponent(UUID().uuidString, isDirectory: true)
         do {
-            exportDocument = AppBackupDocument(data: try store.exportStateData())
-            isShowingExporter = true
+            let data = try store.exportStateData()
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            let url = directory.appendingPathComponent("muna-backup.json")
+            try data.write(to: url, options: .atomic)
+            return url
         } catch {
+            try? FileManager.default.removeItem(at: directory)
             errorMessage = String(
                 format: AppLocalization.string("Could not prepare the export: %@", comment: "Error"),
                 error.localizedDescription
             )
+            return nil
         }
     }
 
-    /// The exporter result used to be discarded, so a failed write was invisible.
-    func handleExportResult(_ result: Result<URL, Error>) {
-        switch result {
-        case .success(let url):
-            infoMessage = String(
-                format: AppLocalization.string("Backup saved to %@", comment: "Confirmation"),
-                url.lastPathComponent
-            )
-        case .failure(let error):
-            errorMessage = String(
-                format: AppLocalization.string("Export failed: %@", comment: "Error"),
-                error.localizedDescription
-            )
-        }
+    func handleExportResult(url: URL) {
+        infoMessage = String(
+            format: AppLocalization.string("Backup saved to %@", comment: "Confirmation"),
+            url.lastPathComponent
+        )
     }
 
-    /// Decodes the file and stores it as pending. Nothing is replaced until the
-    /// user confirms, because an import wipes everything already on the device.
-    func handleImportResult(_ result: Result<URL, Error>) {
-        if importKind == .csv {
-            handleCSVResult(result)
-            return
-        }
-        switch result {
-        case .success(let url):
-            do {
-                let didAccess = url.startAccessingSecurityScopedResource()
-                defer {
-                    if didAccess { url.stopAccessingSecurityScopedResource() }
-                }
-                let data = try Data(contentsOf: url)
+    func handleImportResult(_ result: Result<Data, Error>, kind: ImportKind) {
+        do {
+            let data = try result.get()
+            switch kind {
+            case .csv:
+                try prepareCSVPreview(data: data)
+            case .backup:
                 pendingImport = try store.prepareImport(from: data)
                 backupImportMode = .newOnly
                 backupImportError = nil
-            } catch {
-                errorMessage = String(
-                    format: AppLocalization.string("Import failed: %@", comment: "Error"),
-                    error.localizedDescription
-                )
             }
-
-        case .failure(let error):
+        } catch {
             errorMessage = String(
                 format: AppLocalization.string("Import failed: %@", comment: "Error"),
                 error.localizedDescription

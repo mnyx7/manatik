@@ -173,6 +173,7 @@ struct AppState: Codable, Hashable {
     var recurringSeries: [RecurringSeries]
     var paymentReminders: [PaymentReminder]
     var customCategories: [TransactionCategory]
+    var defaultCategoryOverrides: [String: TransactionCategory]
     /// The order the user arranged categories in. Ids missing from this list
     /// keep their built-in position, so it does not have to be exhaustive.
     var categoryOrder: [String]
@@ -196,6 +197,7 @@ struct AppState: Codable, Hashable {
         recurringSeries: [RecurringSeries],
         paymentReminders: [PaymentReminder] = [],
         customCategories: [TransactionCategory] = [],
+        defaultCategoryOverrides: [String: TransactionCategory] = [:],
         categoryOrder: [String] = [],
         hiddenCategoryIDs: Set<String> = [],
         deletedDefaultCategoryIDs: Set<String> = [],
@@ -214,6 +216,7 @@ struct AppState: Codable, Hashable {
         self.recurringSeries = recurringSeries
         self.paymentReminders = paymentReminders
         self.customCategories = customCategories
+        self.defaultCategoryOverrides = defaultCategoryOverrides
         self.categoryOrder = categoryOrder
         self.hiddenCategoryIDs = hiddenCategoryIDs
         self.deletedDefaultCategoryIDs = deletedDefaultCategoryIDs
@@ -226,7 +229,7 @@ struct AppState: Codable, Hashable {
     enum CodingKeys: String, CodingKey {
         case transactions, recurringSeries, paymentReminders, customCategories, categoryOrder, hiddenCategoryIDs
         case deletedDefaultCategoryIDs, savingsGoals, loans, feedbackNotes, importedCSVFingerprints, settings
-        case snapshotAttachmentFileNames, importedBackupFingerprints
+        case snapshotAttachmentFileNames, importedBackupFingerprints, defaultCategoryOverrides
     }
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -234,6 +237,7 @@ struct AppState: Codable, Hashable {
         recurringSeries = try c.decodeIfPresent([RecurringSeries].self, forKey: .recurringSeries) ?? []
         paymentReminders = try c.decodeIfPresent([PaymentReminder].self, forKey: .paymentReminders) ?? []
         customCategories = try c.decodeIfPresent([TransactionCategory].self, forKey: .customCategories) ?? []
+        defaultCategoryOverrides = try c.decodeIfPresent([String: TransactionCategory].self, forKey: .defaultCategoryOverrides) ?? [:]
         categoryOrder = try c.decodeIfPresent([String].self, forKey: .categoryOrder) ?? []
         hiddenCategoryIDs = try c.decodeIfPresent(Set<String>.self, forKey: .hiddenCategoryIDs) ?? []
         deletedDefaultCategoryIDs = try c.decodeIfPresent(Set<String>.self, forKey: .deletedDefaultCategoryIDs) ?? []

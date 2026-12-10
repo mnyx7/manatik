@@ -111,3 +111,13 @@ invalidAttachment.transactions[0].attachments[0].fileName = "../manatik-state.js
 do { try BackupImportService.validate(invalidAttachment); fatalError("Unsafe attachment path") }
 catch {}
 print("PASS invalid receipt paths are rejected")
+
+let credits = TransactionCategory(id: "loan", name: "Loan", icon: "creditcard.fill", kind: .expense, displayName: "Credits")
+var customizedBackup = blank
+customizedBackup.defaultCategoryOverrides[credits.id] = credits
+let customizedJSON = try JSONDecoder().decode(AppState.self, from: JSONEncoder().encode(customizedBackup))
+precondition(DefaultCategories.merged(with: customizedJSON.customCategories, overrides: customizedJSON.defaultCategoryOverrides).first { $0.id == "loan" }?.localizedName == "Credits")
+precondition(oldBackupState.defaultCategoryOverrides.isEmpty)
+let importedCustomization = try BackupImportService.perform(current: blank, incoming: customizedJSON, mode: .newOnly, fingerprint: "customized-categories", persistence: backupStore)
+precondition(importedCustomization.state.defaultCategoryOverrides["loan"] == credits)
+print("PASS built-in category overrides retain IDs and survive JSON backups")

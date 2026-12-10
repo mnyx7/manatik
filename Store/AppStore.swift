@@ -160,7 +160,7 @@ final class AppStore {
     }
 
     private var orderedCategories: [TransactionCategory] {
-        let merged = DefaultCategories.merged(with: state.customCategories).filter {
+        let merged = DefaultCategories.merged(with: state.customCategories, overrides: state.defaultCategoryOverrides).filter {
             !state.deletedDefaultCategoryIDs.contains($0.id)
         }
         guard !state.categoryOrder.isEmpty else { return merged }
@@ -188,7 +188,8 @@ final class AppStore {
     }
 
     func category(for id: String) -> TransactionCategory {
-        DefaultCategories.category(for: id, custom: state.customCategories)
+        state.defaultCategoryOverrides[id]
+            ?? DefaultCategories.category(for: id, custom: state.customCategories)
     }
 
     /// The categories this person actually reaches for, most recent first.
@@ -265,25 +266,11 @@ final class AppStore {
         state.transactions.filter { $0.categoryID == id }.count
     }
 
-    /// Categories the app itself writes to. Hiding these would leave savings
-    /// contributions and loan payments pointing at something the user cannot
-    /// see, so they stay available.
-    static let protectedCategoryIDs: Set<String> = [
-        DefaultCategories.savingsCategoryID,
-        DefaultCategories.loanCategoryID,
-        "other"
-    ]
-
-    func canHideCategory(_ id: String) -> Bool {
-        !Self.protectedCategoryIDs.contains(id)
-    }
-
     func isCategoryHidden(_ id: String) -> Bool {
         state.hiddenCategoryIDs.contains(id)
     }
 
     func setCategoryHidden(_ id: String, hidden: Bool) {
-        guard canHideCategory(id) || !hidden else { return }
         if hidden {
             state.hiddenCategoryIDs.insert(id)
         } else {
@@ -332,25 +319,24 @@ final class AppStore {
         mutated()
     }
 
-    /// Only user-made categories can be renamed: the built-in names are
-    /// localization keys, so editing one would break its translations.
-    func updateCustomCategory(
-        id: String,
-        name: String,
-        icon: String,
-        kind: CategoryKind
-    ) {
-        guard let index = state.customCategories.firstIndex(where: { $0.id == id }) else { return }
+    func updateCategory(id: String, name: String, icon: String, kind: CategoryKind) {
+        guard let existing = allCategoriesInOrder.first(where: { $0.id == id }) else { return }
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
 
-        state.customCategories[index] = TransactionCategory(
-            id: id,
-            name: trimmed,
-            icon: icon.isEmpty ? CategoryVisuals.fallbackSymbol : icon,
-            kind: kind,
-            isCustom: true
-        )
+        let symbol = icon.isEmpty ? CategoryVisuals.fallbackSymbol : icon
+        if let index = state.customCategories.firstIndex(where: { $0.id == id }) {
+            state.customCategories[index] = TransactionCategory(
+                id: id, name: trimmed, icon: symbol, kind: kind, isCustom: true
+            )
+        } else {
+            let original = DefaultCategories.category(for: id)
+            let displayName = trimmed == original.localizedName ? nil : trimmed
+            state.defaultCategoryOverrides[id] = TransactionCategory(
+                id: id, name: original.name, icon: symbol, kind: kind,
+                isCustom: existing.isCustom, displayName: displayName
+            )
+        }
         mutated()
     }
 
@@ -455,7 +441,7 @@ final class AppStore {
 
         let value = TransactionAnalytics.categorySpending(
             from: occurrences(in: interval).filter { $0.isIn(mainCurrency) },
-            categories: categories,
+            categories: DefaultCategories.merged(with: state.customCategories, overrides: state.defaultCategoryOverrides),
             type: type
         )
         categorySpendCache[key] = value

@@ -73,9 +73,9 @@ enum DefaultCategories {
 
     /// Built-in plus user-made, keeping user-made at the end so the list the
     /// person added to stays stable.
-    static func merged(with custom: [TransactionCategory]) -> [TransactionCategory] {
+    static func merged(with custom: [TransactionCategory], overrides: [String: TransactionCategory] = [:]) -> [TransactionCategory] {
         let builtInIDs = Set(all.map(\.id))
-        return all + custom.filter { !builtInIDs.contains($0.id) }
+        return all.map { overrides[$0.id] ?? $0 } + custom.filter { !builtInIDs.contains($0.id) }
     }
 
     static func filtered(

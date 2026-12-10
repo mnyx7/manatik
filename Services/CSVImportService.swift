@@ -53,7 +53,7 @@ enum CSVImportService {
         var result: [String: String] = [:]
         // Matching needs historical category IDs to recognize old transactions.
         // Creation calls the default path, so deleted categories are not revived.
-        for category in DefaultCategories.merged(with: state.customCategories)
+        for category in DefaultCategories.merged(with: state.customCategories, overrides: state.defaultCategoryOverrides)
             where includeDeleted || !state.deletedDefaultCategoryIDs.contains(category.id) {
             var names = [category.id, category.name, category.localizedName]
             if !category.isCustom {
@@ -110,6 +110,7 @@ enum CSVImportService {
             ? AppState(
                 transactions: [],
                 recurringSeries: [],
+                defaultCategoryOverrides: state.defaultCategoryOverrides,
                 deletedDefaultCategoryIDs: state.deletedDefaultCategoryIDs,
                 feedbackNotes: state.feedbackNotes,
                 settings: state.settings

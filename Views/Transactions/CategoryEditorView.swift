@@ -11,8 +11,6 @@ import SwiftUI
 struct CategoryEditorView: View {
     @Environment(\.dismiss) private var dismiss
 
-    /// Non-nil when editing. Only user-made categories can be edited: built-in
-    /// names are localization keys, so renaming one would break translations.
     private let existing: TransactionCategory?
     private let onSave: (String, String, CategoryKind) -> Void
 
@@ -28,7 +26,7 @@ struct CategoryEditorView: View {
     ) {
         self.existing = editing
         self.onSave = onSave
-        _name = State(initialValue: editing?.name ?? "")
+        _name = State(initialValue: editing?.localizedName ?? "")
         _icon = State(
             initialValue: editing.map { CategoryVisuals.symbolName(for: $0) }
                 ?? CategoryVisuals.fallbackSymbol

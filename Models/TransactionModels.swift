@@ -69,21 +69,23 @@ struct TransactionCategory: Identifiable, Codable, Hashable {
     let icon: String
     let kind: CategoryKind
     var isCustom: Bool
+    let displayName: String?
 
-    init(id: String, name: String, icon: String, kind: CategoryKind, isCustom: Bool = false) {
+    init(id: String, name: String, icon: String, kind: CategoryKind, isCustom: Bool = false, displayName: String? = nil) {
         self.id = id
         self.name = name
         self.icon = icon
         self.kind = kind
         self.isCustom = isCustom
+        self.displayName = displayName
     }
 
     var localizedName: String {
-        isCustom ? name : AppLocalization.string(name, comment: "Category name")
+        displayName ?? (isCustom ? name : AppLocalization.string(name, comment: "Category name"))
     }
 
     enum CodingKeys: String, CodingKey {
-        case id, name, icon, kind, isCustom
+        case id, name, icon, kind, isCustom, displayName
     }
 
     init(from decoder: Decoder) throws {
@@ -93,6 +95,7 @@ struct TransactionCategory: Identifiable, Codable, Hashable {
         icon = try container.decode(String.self, forKey: .icon)
         kind = try container.decode(CategoryKind.self, forKey: .kind)
         isCustom = try container.decodeIfPresent(Bool.self, forKey: .isCustom) ?? true
+        displayName = try container.decodeIfPresent(String.self, forKey: .displayName)
     }
 }
 

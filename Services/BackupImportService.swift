@@ -39,10 +39,13 @@ enum BackupImportService {
             !$0.fileName.isEmpty && $0.fileName != "." && $0.fileName != ".." && !$0.fileName.contains("/") && !$0.fileName.contains("\\")
         }) else { throw BackupImportFailure.invalidAttachment }
         let builtIns = Set(DefaultCategories.all.map { $0.id })
-        guard source.customCategories.allSatisfy({ !builtIns.contains($0.id) }) else { throw BackupImportFailure.categoryCollision }
+        guard source.customCategories.allSatisfy({ !builtIns.contains($0.id) }),
+              source.defaultCategoryOverrides.allSatisfy({ key, category in
+                  builtIns.contains(key) && category.id == key && !category.isCustom
+              }) else { throw BackupImportFailure.categoryCollision }
     }
     static func otherCount(_ state: AppState) -> Int {
-        state.recurringSeries.count + state.savingsGoals.count + state.loans.count + state.paymentReminders.count + state.customCategories.count + state.feedbackNotes.count
+        state.recurringSeries.count + state.savingsGoals.count + state.loans.count + state.paymentReminders.count + state.customCategories.count + state.defaultCategoryOverrides.count + state.feedbackNotes.count
     }
     static func requiresReplacement(current: AppState, incoming: AppState) -> Bool {
         current.settings.currency != incoming.settings.currency &&
@@ -65,6 +68,7 @@ enum BackupImportService {
         if mode == .replaceAll { return Prepared(state: source, transactions: source.transactions.count, other: otherCount(source)) }
         if mode == .newOnly && current.importedBackupFingerprints.contains(fingerprint) { return Prepared(state: current, transactions: 0, other: 0) }
         var candidate = current
+        candidate.defaultCategoryOverrides.merge(source.defaultCategoryOverrides) { local, _ in local }
         if mode == .newOnly {
             appendNew(source.customCategories, to: &candidate.customCategories)
             appendNew(source.savingsGoals, to: &candidate.savingsGoals)
