@@ -390,6 +390,14 @@ struct TransactionFormView: View {
                 }
             }
 
+            if let occurrence = viewModel.editingOccurrence,
+               viewModel.selectedCategoryID == occurrence.categoryID,
+               let historicalName = occurrence.historicalCategoryName {
+                LabeledContent("Original category", value: historicalName)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+
             CategoryChipsView(
                 recent: viewModel.recentCategories,
                 all: viewModel.availableCategories,

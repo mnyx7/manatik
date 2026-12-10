@@ -47,36 +47,7 @@ struct CategoryEditorView: View {
                 }
 
                 Section("Icon") {
-                    LazyVGrid(
-                        columns: Array(repeating: GridItem(.flexible()), count: 6),
-                        spacing: 10
-                    ) {
-                        ForEach(CategoryVisuals.pickerSymbols, id: \.self) { candidate in
-                            let isSelected = icon == candidate
-
-                            Button {
-                                icon = candidate
-                            } label: {
-                                Image(systemName: candidate)
-                                    .font(.system(size: 17, weight: .semibold))
-                                    .foregroundStyle(isSelected ? .white : Color.accentColor)
-                                    .frame(width: 42, height: 42)
-                                    .background(
-                                        isSelected
-                                            ? AnyShapeStyle(Color.accentColor)
-                                            : AnyShapeStyle(Color.accentColor.opacity(0.12)),
-                                        in: RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                    )
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityLabel(Text(String(
-                                format: AppLocalization.string("Icon: %@", comment: "Category icon accessibility label"),
-                                AppLocalization.string("category.icon.\(candidate)", comment: "Category icon name")
-                            )))
-                            .accessibilityAddTraits(isSelected ? [.isSelected] : [])
-                        }
-                    }
-                    .padding(.vertical, 4)
+                    CategoryIconPicker(icon: $icon)
                 }
 
                 Section {
@@ -123,4 +94,41 @@ struct CategoryEditorView: View {
 
 #Preview {
     CategoryEditorView(suggestedKind: .expense) { _, _, _ in }
+}
+
+struct CategoryIconPicker: View {
+    @Binding var icon: String
+
+    var body: some View {
+        LazyVGrid(
+            columns: Array(repeating: GridItem(.flexible()), count: 6),
+            spacing: 10
+        ) {
+            ForEach(CategoryVisuals.pickerSymbols, id: \.self) { candidate in
+                let isSelected = icon == candidate
+
+                Button {
+                    icon = candidate
+                } label: {
+                    Image(systemName: candidate)
+                        .font(.system(size: 17, weight: .semibold))
+                        .foregroundStyle(isSelected ? .white : Color.accentColor)
+                        .frame(width: 42, height: 42)
+                        .background(
+                            isSelected
+                                ? AnyShapeStyle(Color.accentColor)
+                                : AnyShapeStyle(Color.accentColor.opacity(0.12)),
+                            in: RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        )
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text(String(
+                    format: AppLocalization.string("Icon: %@", comment: "Category icon accessibility label"),
+                    AppLocalization.string("category.icon.\(candidate)", comment: "Category icon name")
+                )))
+                .accessibilityAddTraits(isSelected ? [.isSelected] : [])
+            }
+        }
+        .padding(.vertical, 4)
+    }
 }

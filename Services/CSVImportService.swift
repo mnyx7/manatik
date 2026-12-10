@@ -88,7 +88,8 @@ enum CSVImportService {
         var rows: [CSVImportRow] = []
         for row in preview.rows {
             let tag = canonical(row.tag)
-            let category = tag.isEmpty ? "other" : map[tag] ?? "new:" + tag
+            let sourceID = tag.isEmpty ? "other" : map[tag] ?? "new:" + tag
+            let category = state.mergedCategoryTargets[sourceID] ?? sourceID
             let key = Key(day: calendar.startOfDay(for: row.date), amount: row.amount, type: row.type,
                           currency: (Currency(rawValue: row.currency) ?? state.settings.currency).rawValue,
                           category: category, note: canonical(row.note))
@@ -119,13 +120,19 @@ enum CSVImportService {
             candidate.snapshotAttachmentFileNames = state.snapshotAttachmentFileNames.union(state.transactions.flatMap { $0.attachments.map { $0.fileName } })
         }
         var names = categoryMap(candidate)
+        let knownIDs = categoryMap(candidate, includeDeleted: true)
         for row in rows {
             let tag = canonical(row.tag)
             let categoryID: String
-            if tag.isEmpty { categoryID = "other" }
+            if tag.isEmpty { categoryID = candidate.mergedCategoryTargets["other"] ?? "other" }
             else if let existing = names[tag] { categoryID = existing }
+            else if let sourceID = knownIDs[tag], let targetID = candidate.mergedCategoryTargets[sourceID] {
+                categoryID = targetID
+            }
             else {
-                let id = DefaultCategories.makeCustomID(from: row.tag, existing: DefaultCategories.all.map { $0.id } + candidate.customCategories.map { $0.id })
+                let existingIDs = DefaultCategories.all.map(\.id) + candidate.customCategories.map(\.id)
+                    + Array(candidate.mergedCategoryTargets.keys)
+                let id = DefaultCategories.makeCustomID(from: row.tag, existing: existingIDs)
                 let category = TransactionCategory(id: id, name: row.tag, icon: "tag.fill", kind: .both, isCustom: true)
                 candidate.customCategories.append(category)
                 names[tag] = id

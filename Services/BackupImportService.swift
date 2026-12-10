@@ -129,7 +129,8 @@ enum BackupImportService {
                             createdAt: $0.createdAt, updatedAt: $0.updatedAt, seriesID: $0.seriesID.flatMap { series[$0] },
                             isFeatured: $0.isFeatured,
                             attachments: $0.attachments.map { Attachment(fileName: $0.fileName, kind: $0.kind, displayName: $0.displayName, createdAt: $0.createdAt) },
-                            savingsGoalID: $0.savingsGoalID.flatMap { goals[$0] }, loanID: $0.loanID.flatMap { loans[$0] }, currency: $0.currency)
+                            savingsGoalID: $0.savingsGoalID.flatMap { goals[$0] }, loanID: $0.loanID.flatMap { loans[$0] }, currency: $0.currency,
+                            historicalCategoryName: $0.historicalCategoryName)
             }
             candidate.paymentReminders += source.paymentReminders.map {
                 PaymentReminder(title: $0.title, amount: $0.amount, categoryID: $0.categoryID.map { category($0) }, fireDate: $0.fireDate,

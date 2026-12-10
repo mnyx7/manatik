@@ -223,7 +223,7 @@ struct IllustratedHomeView: View {
                     } label: {
                         TransactionRowView(
                             item: item,
-                            category: store.category(for: item.categoryID),
+                            category: store.historyCategory(for: item),
                             currency: currency
                         )
                     }

@@ -45,6 +45,7 @@ enum DataRemovalService {
                 }
             }
             candidate.customCategories = []
+            candidate.mergedCategoryTargets = candidate.mergedCategoryTargets.filter { !removed.contains($0.value) }
             candidate.categoryOrder.removeAll { removed.contains($0) }
             candidate.hiddenCategoryIDs.subtract(removed)
             candidate.settings.quickAddCategoryIDs.removeAll { removed.contains($0) }

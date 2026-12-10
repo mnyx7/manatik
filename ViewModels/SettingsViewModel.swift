@@ -192,8 +192,16 @@ final class SettingsViewModel {
         store.updateCategory(id: id, name: name, icon: icon, kind: kind)
     }
 
-    func deleteCategory(_ category: TransactionCategory) {
-        store.deleteCategory(id: category.id)
+    func mergeCategories(ids: Set<String>, name: String, icon: String, keepHistoricalNames: Bool) throws {
+        try store.mergeCategories(ids: ids, name: name, icon: icon, keepHistoricalNames: keepHistoricalNames)
+    }
+
+    func deleteCategories(ids: Set<String>) {
+        store.deleteCategories(ids: ids)
+    }
+
+    func hideCategories(ids: Set<String>) {
+        store.hideCategories(ids: ids)
     }
 
     // MARK: - Reminders

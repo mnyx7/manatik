@@ -1,6 +1,199 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Couldn’t merge categories" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось объединить категории"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kateqoriyaları birləşdirmək mümkün olmadı"
+          }
+        }
+      }
+    },
+    "Keep original names in history" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранить прежние названия в истории"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarixçədə əvvəlki adları saxla"
+          }
+        }
+      }
+    },
+    "Merge" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Объединить"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Birləşdir"
+          }
+        }
+      }
+    },
+    "Merge Categories" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Объединение категорий"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kateqoriyaları birləşdir"
+          }
+        }
+      }
+    },
+    "Merge categories?" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Объединить категории?"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kateqoriyalar birləşdirilsin?"
+          }
+        }
+      }
+    },
+    "Merged category name" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Название итоговой категории"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Birləşdirilmiş kateqoriyanın adı"
+          }
+        }
+      }
+    },
+    "Muna couldn’t save the merge. Your categories and entries are unchanged." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось сохранить объединение. Категории и операции остались прежними."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Birləşdirməni saxlamaq mümkün olmadı. Kateqoriyalar və əməliyyatlar əvvəlki kimi qaldı."
+          }
+        }
+      }
+    },
+    "New entries will use “%@”. All existing entries will be kept." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для новых операций будет доступна категория «%@». Все существующие операции сохранятся."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeni əməliyyatlar üçün «%@» kateqoriyası əlçatan olacaq. Bütün mövcud əməliyyatlar saxlanılacaq."
+          }
+        }
+      }
+    },
+    "Original category" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прежняя категория"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Əvvəlki kateqoriya"
+          }
+        }
+      }
+    },
+    "Reports group all affected entries under the merged category." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В отчётах все эти операции будут в итоговой категории."
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hesabatlarda bütün bu əməliyyatlar birləşdirilmiş kateqoriyada göstəriləcək."
+          }
+        }
+      }
+    },
+    "Saved entries stay in history and reports. Deleted built-in categories keep their names. Deleted custom categories appear as Other in reports and in history unless the entry has a saved original name." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saxlanmış əməliyyatlar tarixçədə və hesabatlarda qalır. Silinmiş standart kateqoriyaların adları saxlanılır. Silinmiş fərdi kateqoriyalar hesabatlarda və əməliyyatın ilkin adı saxlanmayıbsa, tarixçədə «Digər» kimi göstərilir."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранённые операции остаются в истории и отчётах. Удалённые встроенные категории сохраняют названия. Удалённые пользовательские категории отображаются как «Другое» в отчётах и в истории, если у операции не сохранено исходное название."
+          }
+        }
+      }
+    },
+    "Select at least two categories" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите минимум две категории"
+          }
+        },
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ən azı iki kateqoriya seçin"
+          }
+        }
+      }
+    },
     "" : {
       "shouldTranslate" : false
     },
@@ -3696,6 +3889,23 @@
         }
       }
     },
+    "Delete categories?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kateqoriyalar silinsin?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить категории?"
+          }
+        }
+      }
+    },
     "Delete category?" : {
       "localizations" : {
         "az" : {
@@ -3844,6 +4054,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Удалить этот кредит"
+          }
+        }
+      }
+    },
+    "Deleted Categories" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Silinmiş kateqoriyalar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалённые категории"
           }
         }
       }
@@ -6380,6 +6607,22 @@
         }
       }
     },
+    "Next" : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Növbəti"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Далее"
+          }
+        }
+      }
+    },
     "Next period" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8849,6 +9092,23 @@
         }
       }
     },
+    "Select categories" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kateqoriyaları seç"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбрать категории"
+          }
+        }
+      }
+    },
     "Select Period" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8862,6 +9122,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Выбор периода"
+          }
+        }
+      }
+    },
+    "Selected categories" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seçilmiş kateqoriyalar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбранные категории"
+          }
+        }
+      }
+    },
+    "Selected categories: %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seçilmiş kateqoriyalar: %lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбрано категорий: %lld"
           }
         }
       }

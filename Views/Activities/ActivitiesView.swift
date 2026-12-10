@@ -225,7 +225,7 @@ struct ActivitiesView: View {
         } label: {
             TransactionRowView(
                 item: item,
-                category: store.category(for: item.categoryID),
+                category: store.historyCategory(for: item),
                 currency: currency,
                 // Rows sit under a day heading already.
                 showsDate: false

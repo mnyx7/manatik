@@ -107,6 +107,7 @@ struct Transaction: Identifiable, Codable, Hashable {
     var amount: Decimal
     var note: String
     var categoryID: String
+    var historicalCategoryName: String?
     var type: TransactionType
     var date: Date
     let createdAt: Date
@@ -138,11 +139,13 @@ struct Transaction: Identifiable, Codable, Hashable {
         attachments: [Attachment] = [],
         savingsGoalID: UUID? = nil,
         loanID: UUID? = nil,
-        currency: Currency? = nil
+        currency: Currency? = nil,
+        historicalCategoryName: String? = nil
     ) {
         self.id = id
         self.amount = amount
         self.note = note
+        self.historicalCategoryName = historicalCategoryName
         self.categoryID = categoryID
         self.type = type
         self.date = date
@@ -162,7 +165,7 @@ struct Transaction: Identifiable, Codable, Hashable {
 
     enum CodingKeys: String, CodingKey {
         case id, amount, note, categoryID, type, date, createdAt, updatedAt, seriesID
-        case isFeatured, attachments, savingsGoalID, loanID, currency
+        case isFeatured, attachments, savingsGoalID, loanID, currency, historicalCategoryName
     }
 
     /// New fields decode permissively so files written by earlier versions keep
@@ -173,6 +176,7 @@ struct Transaction: Identifiable, Codable, Hashable {
         amount = try container.decode(Decimal.self, forKey: .amount)
         note = try container.decodeIfPresent(String.self, forKey: .note) ?? ""
         categoryID = try container.decode(String.self, forKey: .categoryID)
+        historicalCategoryName = try container.decodeIfPresent(String.self, forKey: .historicalCategoryName)
         type = try container.decode(TransactionType.self, forKey: .type)
         date = try container.decode(Date.self, forKey: .date)
         createdAt = try container.decodeIfPresent(Date.self, forKey: .createdAt) ?? Date()
@@ -254,6 +258,7 @@ struct TransactionOccurrence: Identifiable, Hashable {
     let amount: Decimal
     let note: String
     let categoryID: String
+    let historicalCategoryName: String?
     let type: TransactionType
     let date: Date
     /// True when the row is a forecast rather than a recorded entry.
@@ -279,7 +284,8 @@ struct TransactionOccurrence: Identifiable, Hashable {
         attachmentCount: Int = 0,
         savingsGoalID: UUID? = nil,
         loanID: UUID? = nil,
-        currency: Currency? = nil
+        currency: Currency? = nil,
+        historicalCategoryName: String? = nil
     ) {
         self.currency = currency
         self.id = id
@@ -287,6 +293,7 @@ struct TransactionOccurrence: Identifiable, Hashable {
         self.seriesID = seriesID
         self.amount = amount
         self.note = note
+        self.historicalCategoryName = historicalCategoryName
         self.categoryID = categoryID
         self.type = type
         self.date = date

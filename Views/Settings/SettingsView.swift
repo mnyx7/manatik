@@ -596,8 +596,23 @@ struct QuickAddSettingsView: View {
 /// Every category in one place: reorder, hide, edit, delete, add.
 struct CategoryManagerView: View {
     @Bindable var viewModel: SettingsViewModel
-    @Environment(\.editMode) private var editMode
-    @State private var pendingDeletion: TransactionCategory?
+    @State private var editMode: EditMode = .inactive
+    @State private var isSelecting = false
+    @State private var selectedIDs: Set<String> = []
+    @State private var mergeIDs: Set<String> = []
+    @State private var pendingDeletion: Set<String> = []
+    @State private var isShowingMerge = false
+    @State private var search = ""
+
+    private var searchQuery: String {
+        search.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    private var matchingCategories: [TransactionCategory] {
+        viewModel.managedCategories.filter {
+            searchQuery.isEmpty || $0.localizedName.localizedStandardContains(searchQuery)
+        }
+    }
 
     var body: some View {
         List {
@@ -627,60 +642,134 @@ struct CategoryManagerView: View {
                      : "The entry form shows categories exactly in the order below.")
             }
 
+            if editMode.isEditing || isSelecting {
+                Section {
+                    if isSelecting {
+                        Button {
+                            viewModel.hideCategories(ids: selectedIDs)
+                            selectedIDs.removeAll()
+                        } label: {
+                            Label("Hide", systemImage: "eye.slash")
+                        }
+                        .disabled(selectedIDs.isEmpty)
+
+                        Button {
+                            mergeIDs = selectedIDs
+                            isShowingMerge = true
+                        } label: {
+                            Label("Merge Categories", systemImage: "arrow.triangle.merge")
+                        }
+                        .disabled(selectedIDs.count < 2)
+
+                        Button(role: .destructive) {
+                            pendingDeletion = selectedIDs
+                        } label: {
+                            Label("Delete", systemImage: "trash")
+                        }
+                        .disabled(selectedIDs.isEmpty)
+                    } else {
+                        Button("Select categories") {
+                            editMode = .inactive
+                            isSelecting = true
+                        }
+                    }
+                } header: {
+                    if isSelecting {
+                        Text("Selected categories: \(selectedIDs.count)")
+                    }
+                }
+            }
+
             Section {
-                // Offsets line up with this list, which is why it shows hidden
-                // categories too rather than filtering them out.
-                ForEach(viewModel.managedCategories) { category in
+                if !searchQuery.isEmpty && matchingCategories.isEmpty {
+                    ContentUnavailableView.search(text: searchQuery)
+                }
+                ForEach(matchingCategories) { category in
                     row(category)
+                        .moveDisabled(isSelecting || !searchQuery.isEmpty)
                 }
                 .onMove { source, destination in
+                    guard !isSelecting, searchQuery.isEmpty else { return }
                     viewModel.moveManagedCategories(from: source, to: destination)
                 }
             } header: {
                 Text(viewModel.managedType == .expense ? "Expense order" : "Income order")
             } footer: {
-                Text("Tap Edit, then drag to reorder. Categories marked “both” appear in Expense and Income. Hidden categories stay out of the pickers but keep the entries already filed under them.")
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Tap Edit, then drag to reorder. Categories marked “both” appear in Expense and Income. Hidden categories stay out of the pickers but keep the entries already filed under them.")
+                    Text("Deleted Categories").font(.headline).padding(.top, 8)
+                    Text("Saved entries stay in history and reports. Deleted built-in categories keep their names. Deleted custom categories appear as Other in reports and in history unless the entry has a saved original name.")
+                }
             }
 
-            Section {
-                Button {
-                    viewModel.editingCategory = nil
-                    viewModel.isShowingCategoryEditor = true
-                } label: {
-                    Label("Add a category", systemImage: "plus.circle")
-                        .frame(minHeight: AppTheme.minimumTapTarget)
-                }
+            if !isSelecting && !editMode.isEditing {
+                Section {
+                    Button {
+                        viewModel.editingCategory = nil
+                        viewModel.isShowingCategoryEditor = true
+                    } label: {
+                        Label("Add a category", systemImage: "plus.circle")
+                            .frame(minHeight: AppTheme.minimumTapTarget)
+                    }
 
-                Button {
-                    viewModel.resetCategoryOrder()
-                } label: {
-                    Label("Reset to the original order", systemImage: "arrow.uturn.backward")
-                        .frame(minHeight: AppTheme.minimumTapTarget)
+                    Button {
+                        mergeIDs = []
+                        isShowingMerge = true
+                    } label: {
+                        Label("Merge Categories", systemImage: "arrow.triangle.merge")
+                            .frame(minHeight: AppTheme.minimumTapTarget)
+                    }
+                    .disabled(viewModel.allCategories.count < 2)
+
+                    Button {
+                        viewModel.resetCategoryOrder()
+                    } label: {
+                        Label("Reset to the original order", systemImage: "arrow.uturn.backward")
+                            .frame(minHeight: AppTheme.minimumTapTarget)
+                    }
                 }
             }
         }
+        .environment(\.editMode, $editMode)
         .listStyle(.insetGrouped)
         .contentMargins(.bottom, AppTheme.tabBarClearance, for: .scrollContent)
+        .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search categories")
         .navigationTitle("My Categories")
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                EditButton()
+                Button(editMode.isEditing || isSelecting ? "Done" : "Edit") {
+                    withAnimation {
+                        if isSelecting {
+                            isSelecting = false
+                            selectedIDs.removeAll()
+                        } else {
+                            editMode = editMode.isEditing ? .inactive : .active
+                        }
+                    }
+                }
             }
         }
         .alert(
-            "Delete category?",
+            pendingDeletion.count > 1 ? "Delete categories?" : "Delete category?",
             isPresented: Binding(
-                get: { pendingDeletion != nil },
-                set: { if !$0 { pendingDeletion = nil } }
+                get: { !pendingDeletion.isEmpty },
+                set: { if !$0 { pendingDeletion.removeAll() } }
             ),
             presenting: pendingDeletion
-        ) { category in
+        ) { ids in
             Button("Delete", role: .destructive) {
-                viewModel.deleteCategory(category)
+                viewModel.deleteCategories(ids: ids)
+                selectedIDs.subtract(ids)
             }
             Button("Cancel", role: .cancel) {}
         } message: { _ in
             Text("Existing entries will be kept.")
+        }
+        .onChange(of: viewModel.allCategories.map(\.id)) { _, ids in
+            selectedIDs.formIntersection(ids)
+        }
+        .sheet(isPresented: $isShowingMerge) {
+            CategoryMergeView(viewModel: viewModel, preselectedIDs: mergeIDs)
         }
         .sheet(isPresented: $viewModel.isShowingCategoryEditor) {
             CategoryEditorView(
@@ -699,10 +788,46 @@ struct CategoryManagerView: View {
 
     @ViewBuilder
     private func row(_ category: TransactionCategory) -> some View {
+        if isSelecting {
+            let selected = selectedIDs.contains(category.id)
+            Button {
+                if selected {
+                    selectedIDs.remove(category.id)
+                } else {
+                    selectedIDs.insert(category.id)
+                }
+            } label: {
+                HStack(spacing: 12) {
+                    Image(systemName: selected ? "checkmark.circle.fill" : "circle")
+                        .foregroundStyle(selected ? Color.accentColor : Color.secondary)
+                        .accessibilityHidden(true)
+                    categoryLabel(category)
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityAddTraits(selected ? .isSelected : [])
+        } else {
+            let hidden = viewModel.isHidden(category)
+            categoryLabel(category)
+                .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                    editButton(for: category)
+                    visibilityButton(for: category, hidden: hidden)
+                    deleteButton(for: category)
+                }
+                .contextMenu {
+                    editButton(for: category)
+                    visibilityButton(for: category, hidden: hidden)
+                    deleteButton(for: category)
+                }
+        }
+    }
+
+    private func categoryLabel(_ category: TransactionCategory) -> some View {
         let hidden = viewModel.isHidden(category)
         let uses = viewModel.usageCount(for: category)
 
-        HStack(spacing: 12) {
+        return HStack(spacing: 12) {
             CategoryIconView(category: category, size: .medium)
                 .opacity(hidden ? 0.4 : 1)
 
@@ -754,16 +879,7 @@ struct CategoryManagerView: View {
                 ? AppLocalization.string("hidden", comment: "Accessibility")
                 : AppLocalization.string("shown", comment: "Accessibility")
         )
-        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-            editButton(for: category)
-            visibilityButton(for: category, hidden: hidden)
-            deleteButton(for: category)
-        }
-        .contextMenu {
-            editButton(for: category)
-            visibilityButton(for: category, hidden: hidden)
-            deleteButton(for: category)
-        }
+
     }
 
     private func editButton(for category: TransactionCategory) -> some View {
@@ -787,7 +903,7 @@ struct CategoryManagerView: View {
 
     private func deleteButton(for category: TransactionCategory) -> some View {
         Button(role: .destructive) {
-            pendingDeletion = category
+            pendingDeletion = [category.id]
         } label: {
             Label("Delete", systemImage: "trash")
         }

@@ -181,6 +181,7 @@ struct AppState: Codable, Hashable {
     /// already use one still resolve it.
     var hiddenCategoryIDs: Set<String>
     var deletedDefaultCategoryIDs: Set<String>
+    var mergedCategoryTargets: [String: String]
     var savingsGoals: [SavingsGoal]
     var loans: [Loan]
     var feedbackNotes: [FeedbackNote]
@@ -201,6 +202,7 @@ struct AppState: Codable, Hashable {
         categoryOrder: [String] = [],
         hiddenCategoryIDs: Set<String> = [],
         deletedDefaultCategoryIDs: Set<String> = [],
+        mergedCategoryTargets: [String: String] = [:],
         savingsGoals: [SavingsGoal] = [],
         loans: [Loan] = [],
         feedbackNotes: [FeedbackNote] = [],
@@ -220,6 +222,7 @@ struct AppState: Codable, Hashable {
         self.categoryOrder = categoryOrder
         self.hiddenCategoryIDs = hiddenCategoryIDs
         self.deletedDefaultCategoryIDs = deletedDefaultCategoryIDs
+        self.mergedCategoryTargets = mergedCategoryTargets
         self.savingsGoals = savingsGoals
         self.loans = loans
         self.feedbackNotes = feedbackNotes
@@ -229,7 +232,7 @@ struct AppState: Codable, Hashable {
     enum CodingKeys: String, CodingKey {
         case transactions, recurringSeries, paymentReminders, customCategories, categoryOrder, hiddenCategoryIDs
         case deletedDefaultCategoryIDs, savingsGoals, loans, feedbackNotes, importedCSVFingerprints, settings
-        case snapshotAttachmentFileNames, importedBackupFingerprints, defaultCategoryOverrides
+        case snapshotAttachmentFileNames, importedBackupFingerprints, defaultCategoryOverrides, mergedCategoryTargets
     }
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -241,6 +244,7 @@ struct AppState: Codable, Hashable {
         categoryOrder = try c.decodeIfPresent([String].self, forKey: .categoryOrder) ?? []
         hiddenCategoryIDs = try c.decodeIfPresent(Set<String>.self, forKey: .hiddenCategoryIDs) ?? []
         deletedDefaultCategoryIDs = try c.decodeIfPresent(Set<String>.self, forKey: .deletedDefaultCategoryIDs) ?? []
+        mergedCategoryTargets = try c.decodeIfPresent([String: String].self, forKey: .mergedCategoryTargets) ?? [:]
         savingsGoals = try c.decodeIfPresent([SavingsGoal].self, forKey: .savingsGoals) ?? []
         loans = try c.decodeIfPresent([Loan].self, forKey: .loans) ?? []
         feedbackNotes = try c.decodeIfPresent([FeedbackNote].self, forKey: .feedbackNotes) ?? []

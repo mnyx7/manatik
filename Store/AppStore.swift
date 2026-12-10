@@ -9,6 +9,10 @@ import Foundation
 import SwiftUI
 import Observation
 
+private enum CategoryMergeError: Error {
+    case invalidSelection
+}
+
 struct TransactionDraft {
     var amount: Decimal
     var note: String
@@ -234,7 +238,7 @@ final class AppStore {
 
         let id = DefaultCategories.makeCustomID(
             from: trimmed,
-            existing: allCategoriesInOrder.map(\.id)
+            existing: allCategoriesInOrder.map(\.id) + Array(state.mergedCategoryTargets.keys)
         )
         let category = TransactionCategory(
             id: id,
@@ -248,17 +252,114 @@ final class AppStore {
         return category
     }
 
-    /// Keep built-in metadata available for existing entries and automatic postings.
-    func deleteCategory(id: String) {
-        guard let category = allCategoriesInOrder.first(where: { $0.id == id }) else { return }
-        if category.isCustom {
-            state.customCategories.removeAll { $0.id == id }
-        } else {
-            state.deletedDefaultCategoryIDs.insert(id)
+    func mergeCategories(
+        ids: Set<String>,
+        name: String,
+        icon: String,
+        keepHistoricalNames: Bool
+    ) throws {
+        let sources = allCategoriesInOrder.filter { ids.contains($0.id) }
+        let name = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard ids.count >= 2, sources.count == ids.count, !name.isEmpty,
+              CategoryVisuals.pickerSymbols.contains(icon) else {
+            throw CategoryMergeError.invalidSelection
         }
-        state.categoryOrder.removeAll { $0 == id }
-        state.hiddenCategoryIDs.remove(id)
-        state.settings.quickAddCategoryIDs.removeAll { $0 == id }
+        guard !isPersistenceSuspended else { throw CSVImportFailure.unavailableStorage }
+
+        var types: Set<TransactionType> = []
+        for source in sources {
+            if source.kind != .expense { types.insert(.income) }
+            if source.kind != .income { types.insert(.expense) }
+        }
+        for transaction in state.transactions where ids.contains(transaction.categoryID) {
+            types.insert(transaction.type)
+        }
+        for series in state.recurringSeries where ids.contains(series.categoryID) {
+            types.insert(series.type)
+        }
+        if [DefaultCategories.savingsCategoryID, DefaultCategories.loanCategoryID].contains(where: {
+            ids.contains(postingCategoryID($0))
+        }) {
+            types.insert(.expense)
+        }
+        let kind: CategoryKind = types.count == 2 ? .both : (types.contains(.income) ? .income : .expense)
+        let target = TransactionCategory(id: "custom-\(UUID().uuidString)", name: name,
+                                         icon: icon, kind: kind, isCustom: true)
+        let sourceNames = Dictionary(uniqueKeysWithValues: sources.map { ($0.id, $0.localizedName) })
+        var candidate = state
+        for index in candidate.transactions.indices {
+            let transaction = candidate.transactions[index]
+            guard let sourceName = sourceNames[transaction.categoryID] else { continue }
+            candidate.transactions[index].categoryID = target.id
+            candidate.transactions[index].historicalCategoryName = keepHistoricalNames
+                ? transaction.historicalCategoryName ?? sourceName
+                : nil
+        }
+        for index in candidate.recurringSeries.indices where ids.contains(candidate.recurringSeries[index].categoryID) {
+            candidate.recurringSeries[index].categoryID = target.id
+        }
+        for index in candidate.paymentReminders.indices {
+            if let id = candidate.paymentReminders[index].categoryID, ids.contains(id) {
+                candidate.paymentReminders[index].categoryID = target.id
+            }
+        }
+
+        candidate.customCategories.removeAll { ids.contains($0.id) }
+        candidate.customCategories.append(target)
+        candidate.deletedDefaultCategoryIDs.formUnion(sources.filter { !$0.isCustom }.map(\.id))
+        candidate.hiddenCategoryIDs.subtract(ids)
+        candidate.categoryOrder = replacingMergedCategories(in: allCategoriesInOrder.map(\.id), ids: ids, target: target.id)
+        candidate.settings.quickAddCategoryIDs = replacingMergedCategories(
+            in: candidate.settings.quickAddCategoryIDs, ids: ids, target: target.id
+        )
+        // Flatten redirects so automatic postings also follow successive merges.
+        candidate.mergedCategoryTargets = candidate.mergedCategoryTargets.mapValues { ids.contains($0) ? target.id : $0 }
+        for id in ids {
+            candidate.mergedCategoryTargets[id] = target.id
+        }
+
+        try persistence.save(candidate)
+        state = candidate
+        mutated(persistChanges: false)
+    }
+
+    private func replacingMergedCategories(in order: [String], ids: Set<String>, target: String) -> [String] {
+        guard let first = order.first(where: { ids.contains($0) }) else { return order }
+        return order.compactMap { id in
+            if id == first { return target }
+            return ids.contains(id) ? nil : id
+        }
+    }
+
+    private func postingCategoryID(_ id: String) -> String {
+        state.mergedCategoryTargets[id] ?? id
+    }
+
+    func historyCategory(for occurrence: TransactionOccurrence) -> TransactionCategory {
+        let current = category(for: occurrence.categoryID)
+        guard let name = occurrence.historicalCategoryName else { return current }
+        return TransactionCategory(id: current.id, name: current.name, icon: current.icon,
+                                   kind: current.kind, isCustom: current.isCustom, displayName: name)
+    }
+
+    /// Keep built-in metadata available for existing entries and automatic postings.
+    func deleteCategories(ids: Set<String>) {
+        let categories = allCategoriesInOrder.filter { ids.contains($0.id) }
+        guard !categories.isEmpty else { return }
+        let deletedIDs = Set(categories.map(\.id))
+        state.customCategories.removeAll { deletedIDs.contains($0.id) }
+        state.deletedDefaultCategoryIDs.formUnion(categories.filter { !$0.isCustom }.map(\.id))
+        state.mergedCategoryTargets = state.mergedCategoryTargets.filter { !deletedIDs.contains($0.value) }
+        state.categoryOrder.removeAll { deletedIDs.contains($0) }
+        state.hiddenCategoryIDs.subtract(deletedIDs)
+        state.settings.quickAddCategoryIDs.removeAll { deletedIDs.contains($0) }
+        mutated()
+    }
+
+    func hideCategories(ids: Set<String>) {
+        let matchingIDs = allCategoriesInOrder.map(\.id).filter { ids.contains($0) }
+        guard !matchingIDs.isEmpty else { return }
+        state.hiddenCategoryIDs.formUnion(matchingIDs)
         mutated()
     }
 
@@ -400,7 +501,8 @@ final class AppStore {
                     attachmentCount: transaction.attachments.count,
                     savingsGoalID: transaction.savingsGoalID,
                     loanID: transaction.loanID,
-                    currency: transaction.currency
+                    currency: transaction.currency,
+                    historicalCategoryName: transaction.historicalCategoryName
                 )
             }
 
@@ -520,7 +622,7 @@ final class AppStore {
             let series = RecurringSeries(
                 amount: draft.amount,
                 note: draft.note,
-                categoryID: draft.categoryID,
+                categoryID: postingCategoryID(draft.categoryID),
                 type: draft.type,
                 startDate: draft.date,
                 rule: draft.recurrenceRule,
@@ -538,7 +640,7 @@ final class AppStore {
         let transaction = Transaction(
             amount: draft.amount,
             note: draft.note,
-            categoryID: draft.categoryID,
+            categoryID: postingCategoryID(draft.categoryID),
             type: draft.type,
             date: draft.date,
             isFeatured: draft.isFeatured,
@@ -573,7 +675,7 @@ final class AppStore {
                     Transaction(
                         amount: draft.amount,
                         note: draft.note,
-                        categoryID: draft.categoryID,
+                        categoryID: postingCategoryID(draft.categoryID),
                         type: draft.type,
                         date: draft.date,
                         seriesID: seriesID,
@@ -689,7 +791,9 @@ final class AppStore {
 
         updated.amount = draft.amount
         updated.note = draft.note
-        updated.categoryID = draft.categoryID
+        let categoryID = postingCategoryID(draft.categoryID)
+        if updated.categoryID != categoryID { updated.historicalCategoryName = nil }
+        updated.categoryID = categoryID
         updated.type = draft.type
         updated.date = draft.date
         updated.isFeatured = draft.isFeatured
@@ -726,7 +830,7 @@ final class AppStore {
         let replacement = RecurringSeries(
             amount: draft.amount,
             note: draft.note,
-            categoryID: draft.categoryID,
+            categoryID: postingCategoryID(draft.categoryID),
             type: draft.type,
             startDate: draft.date,
             rule: rule,
@@ -747,13 +851,15 @@ final class AppStore {
                 Transaction(
                     amount: draft.amount,
                     note: draft.note,
-                    categoryID: draft.categoryID,
+                    categoryID: postingCategoryID(draft.categoryID),
                     type: draft.type,
                     date: draft.date,
                     seriesID: replacement.id,
                     isFeatured: draft.isFeatured,
                     attachments: draft.attachments,
-                    currency: draft.currency
+                    currency: draft.currency,
+                    historicalCategoryName: occurrence.categoryID == replacement.categoryID
+                        ? occurrence.historicalCategoryName : nil
                 )
             )
         }
@@ -853,7 +959,7 @@ final class AppStore {
             Transaction(
                 amount: amount,
                 note: note.isEmpty ? goal.name : note,
-                categoryID: DefaultCategories.savingsCategoryID,
+                categoryID: postingCategoryID(DefaultCategories.savingsCategoryID),
                 type: .expense,
                 date: date,
                 savingsGoalID: goal.id,
@@ -973,7 +1079,7 @@ final class AppStore {
             Transaction(
                 amount: amount,
                 note: note.isEmpty ? loan.name : note,
-                categoryID: DefaultCategories.loanCategoryID,
+                categoryID: postingCategoryID(DefaultCategories.loanCategoryID),
                 type: .expense,
                 date: date,
                 loanID: loan.id,
@@ -1088,6 +1194,8 @@ final class AppStore {
     // MARK: - Payment reminders
 
     func addReminder(_ reminder: PaymentReminder) {
+        var reminder = reminder
+        reminder.categoryID = reminder.categoryID.map(postingCategoryID)
         state.paymentReminders.append(reminder)
         sortReminders()
         mutated()
@@ -1098,6 +1206,7 @@ final class AppStore {
             return
         }
         var updated = reminder
+        updated.categoryID = updated.categoryID.map(postingCategoryID)
         updated.updatedAt = Date()
         state.paymentReminders[index] = updated
         sortReminders()
@@ -1244,10 +1353,9 @@ final class AppStore {
             }
             if !term.isEmpty {
                 let matchesNote = item.note.localizedCaseInsensitiveContains(term)
-                let matchesCategory = category(for: item.categoryID)
-                    .localizedName
-                    .localizedCaseInsensitiveContains(term)
-                if !matchesNote && !matchesCategory {
+                let matchesCategory = category(for: item.categoryID).localizedName.localizedCaseInsensitiveContains(term)
+                let matchesHistoricalName = item.historicalCategoryName?.localizedCaseInsensitiveContains(term) == true
+                if !matchesNote && !matchesCategory && !matchesHistoricalName {
                     return false
                 }
             }
