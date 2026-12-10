@@ -31,6 +31,26 @@ final class SettingsViewModel {
     var backupImportError: String?
     private var backupCompletionMessage: String?
 
+    private static let removalSnapshotKey = "muna.lastRemovalSnapshotFileName"
+    var lastRemovalSnapshotURL: URL?
+
+    func removeData(_ scope: DataRemovalScope) throws {
+        let snapshot = try store.removeData(scope)
+        lastRemovalSnapshotURL = snapshot
+        UserDefaults.standard.set(snapshot.lastPathComponent, forKey: Self.removalSnapshotKey)
+        lastImportSnapshotURL = nil
+        monthStartDayInput = String(store.state.settings.monthStartDay)
+    }
+
+    func prepareRemovalUndo() {
+        guard let url = lastRemovalSnapshotURL else { return }
+        do {
+            pendingImport = try store.prepareImport(from: Data(contentsOf: url))
+            backupImportMode = .replaceAll
+            backupImportError = nil
+        } catch { errorMessage = error.localizedDescription }
+    }
+
     var infoMessage: String?
     var errorMessage: String?
     var monthStartDayError: String?
@@ -47,6 +67,12 @@ final class SettingsViewModel {
     init(store: AppStore) {
         self.store = store
         monthStartDayInput = String(store.state.settings.monthStartDay)
+        if let filename = UserDefaults.standard.string(forKey: Self.removalSnapshotKey),
+           filename == URL(fileURLWithPath: filename).lastPathComponent,
+           let directory = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first {
+            let url = directory.appendingPathComponent(filename)
+            if FileManager.default.fileExists(atPath: url.path) { lastRemovalSnapshotURL = url }
+        }
     }
 
     var appVersionText: String { AppVersionProvider.versionText }

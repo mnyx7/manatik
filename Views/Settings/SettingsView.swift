@@ -15,7 +15,25 @@ struct SettingsView: View {
 
     @FocusState private var isStartDayFocused: Bool
     @State private var isShowingCurrencyPicker = false
-    @State private var filePicker: BackupFilePicker.Operation?
+    private enum ImportSheet: Identifiable {
+        case picker(BackupFilePicker.Operation)
+        case removal
+        case backup
+        case csv
+
+        var id: String {
+            switch self {
+            case .picker(let operation): "picker-" + operation.id
+            case .removal: "data-removal"
+            case .backup: "backup-preview"
+            case .csv: "csv-preview"
+            }
+        }
+    }
+
+    @State private var importKind: SettingsViewModel.ImportKind?
+    @State private var importSheet: ImportSheet?
+    @State private var isPickingFile = false
     @State private var filePickerResult: BackupFilePicker.Selection?
     @State private var temporaryExportURL: URL?
 
@@ -39,29 +57,45 @@ struct SettingsView: View {
                 Button("Done") { isStartDayFocused = false }
             }
         }
-        .sheet(item: $filePicker, onDismiss: finishFilePicker) { operation in
-            BackupFilePicker(operation: operation) { selection in
-                filePickerResult = selection
-                filePicker = nil
+        .background {
+            DocumentImportPresenter(kind: importKind) { selection in
+                importKind = nil
+                if case .imported(let kind, let result) = selection {
+                    viewModel.handleImportResult(result, kind: kind)
+                }
+            }
+            .frame(width: 0, height: 0)
+        }
+        .sheet(item: $importSheet, onDismiss: finishImportSheet) { sheet in
+            switch sheet {
+            case .picker(let operation):
+                BackupFilePicker(operation: operation) { selection in
+                    filePickerResult = selection
+                    importSheet = nil
+                }
+            case .removal:
+                DataRemovalView(viewModel: viewModel)
+            case .backup:
+                BackupImportView(viewModel: viewModel)
+            case .csv:
+                CSVImportView(viewModel: viewModel)
             }
         }
-        .sheet(isPresented: Binding(
-            get: { viewModel.pendingImport != nil },
-            set: { if !$0 { viewModel.cancelImport() } }
-        ), onDismiss: {
-            viewModel.finishBackupPresentation()
-            Task { await syncReminders() }
-        }) {
-            BackupImportView(viewModel: viewModel)
+        .onChange(of: viewModel.pendingImport != nil) { _, pending in
+            if pending && importSheet == nil && !isPickingFile { importSheet = .backup }
+            if !pending, importSheet?.id == "backup-preview" { importSheet = nil }
         }
-        .sheet(isPresented: Binding(
-            get: { viewModel.pendingCSV != nil },
-            set: { if !$0 { viewModel.pendingCSV = nil } }
-        ), onDismiss: {
-            viewModel.finishCSVPresentation()
-            Task { await syncReminders() }
-        }) {
-            CSVImportView(viewModel: viewModel)
+        .onChange(of: viewModel.pendingCSV != nil) { _, pending in
+            if pending && importSheet == nil && !isPickingFile { importSheet = .csv }
+            if !pending, importSheet?.id == "csv-preview" { importSheet = nil }
+        }
+        .alert("Import failed", isPresented: Binding(
+            get: { viewModel.errorMessage != nil && importSheet == nil },
+            set: { if !$0 { viewModel.errorMessage = nil } }
+        )) {
+            Button("OK", role: .cancel) { viewModel.errorMessage = nil }
+        } message: {
+            Text(viewModel.errorMessage ?? "")
         }
         .task {
             await reminderScheduler.refreshAuthorizationStatus()
@@ -213,7 +247,8 @@ struct SettingsView: View {
                 clearBackupFeedback()
                 if let url = viewModel.prepareExport() {
                     temporaryExportURL = url
-                    filePicker = .export(url)
+                    isPickingFile = true
+                    importSheet = .picker(.export(url))
                 }
             } label: {
                 Label("Export a backup", systemImage: "square.and.arrow.up")
@@ -232,6 +267,23 @@ struct SettingsView: View {
             } label: {
                 Label("Import from another app (CSV)", systemImage: "tablecells")
                     .frame(minHeight: AppTheme.minimumTapTarget)
+            }
+            Button(role: .destructive) {
+                clearBackupFeedback()
+                importSheet = .removal
+            } label: {
+                Label("Remove data", systemImage: "trash")
+                    .foregroundStyle(AppTheme.expenseAccent)
+                    .frame(minHeight: AppTheme.minimumTapTarget)
+            }
+            if viewModel.lastRemovalSnapshotURL != nil {
+                Button {
+                    clearBackupFeedback()
+                    viewModel.prepareRemovalUndo()
+                } label: {
+                    Label("Restore removed data", systemImage: "arrow.uturn.backward")
+                        .frame(minHeight: AppTheme.minimumTapTarget)
+                }
             }
             if viewModel.lastImportSnapshotURL != nil {
                 Button {
@@ -319,10 +371,25 @@ struct SettingsView: View {
 
     private func openImport(_ kind: SettingsViewModel.ImportKind) {
         clearBackupFeedback()
-        filePicker = .importFile(kind)
+        importKind = kind
     }
 
-    private func finishFilePicker() {
+    private func finishImportSheet() {
+        guard isPickingFile else {
+            viewModel.cancelImport()
+            viewModel.pendingCSV = nil
+            viewModel.finishBackupPresentation()
+            viewModel.finishCSVPresentation()
+            Task { await syncReminders() }
+            return
+        }
+        // Present the preview only once the document picker has fully dismissed.
+        // One sheet presenter owns both stages, so they cannot compete.
+        defer {
+            isPickingFile = false
+            if viewModel.pendingImport != nil { importSheet = .backup }
+            else if viewModel.pendingCSV != nil { importSheet = .csv }
+        }
         let result = filePickerResult
         filePickerResult = nil
         if let url = temporaryExportURL {
@@ -337,6 +404,86 @@ struct SettingsView: View {
             viewModel.handleExportResult(url: url)
         case nil:
             break
+        }
+    }
+}
+
+// Files is presented directly from Settings. Deliver the selection only after
+// its dismissal completes, before SwiftUI presents the import review sheet.
+private struct DocumentImportPresenter: UIViewControllerRepresentable {
+    let kind: SettingsViewModel.ImportKind?
+    let onSelection: (BackupFilePicker.Selection?) -> Void
+
+    func makeUIViewController(context: Context) -> Host {
+        Host()
+    }
+
+    func updateUIViewController(_ controller: Host, context: Context) {
+        controller.kind = kind
+        controller.onSelection = onSelection
+        controller.presentPickerIfNeeded()
+    }
+
+    final class Host: UIViewController, UIDocumentPickerDelegate, UIAdaptivePresentationControllerDelegate {
+        var kind: SettingsViewModel.ImportKind?
+        var onSelection: ((BackupFilePicker.Selection?) -> Void)?
+        private var activePicker: UIDocumentPickerViewController?
+        private var activeKind: SettingsViewModel.ImportKind?
+        private var completed = false
+
+        override func viewDidAppear(_ animated: Bool) {
+            super.viewDidAppear(animated)
+            presentPickerIfNeeded()
+        }
+
+        func presentPickerIfNeeded() {
+            guard let kind else { completed = false; return }
+            guard !completed, activePicker == nil, viewIfLoaded?.window != nil else { return }
+            let types: [UTType] = kind == .csv
+                ? [.commaSeparatedText, .tabSeparatedText, .plainText]
+                : [.json]
+            let picker = UIDocumentPickerViewController(forOpeningContentTypes: types, asCopy: true)
+            picker.delegate = self
+            activeKind = kind
+            activePicker = picker
+            present(picker, animated: true)
+            picker.presentationController?.delegate = self
+        }
+
+        func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
+            finish(controller, selection: nil)
+        }
+
+        func presentationControllerDidDismiss(_ presentationController: UIPresentationController) {
+            guard !completed else { return }
+            completed = true
+            activePicker = nil
+            activeKind = nil
+            onSelection?(nil)
+        }
+
+        func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
+            guard let url = urls.first, let kind = activeKind else {
+                finish(controller, selection: nil)
+                return
+            }
+            let data = Result {
+                let didAccess = url.startAccessingSecurityScopedResource()
+                defer { if didAccess { url.stopAccessingSecurityScopedResource() } }
+                return try Data(contentsOf: url)
+            }
+            finish(controller, selection: .imported(kind, data))
+        }
+
+        private func finish(_ controller: UIDocumentPickerViewController, selection: BackupFilePicker.Selection?) {
+            guard !completed else { return }
+            completed = true
+            let deliver = onSelection
+            controller.dismiss(animated: true) { [weak self] in
+                self?.activePicker = nil
+                self?.activeKind = nil
+                deliver?(selection)
+            }
         }
     }
 }
@@ -370,7 +517,7 @@ private struct BackupFilePicker: UIViewControllerRepresentable {
             let types: [UTType] = kind == .csv
                 ? [.commaSeparatedText, .tabSeparatedText, .plainText]
                 : [.json]
-            controller = UIDocumentPickerViewController(forOpeningContentTypes: types)
+            controller = UIDocumentPickerViewController(forOpeningContentTypes: types, asCopy: true)
         case .export(let url):
             controller = UIDocumentPickerViewController(forExporting: [url], asCopy: true)
         }

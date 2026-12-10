@@ -10930,16 +10930,16 @@
     "This backup contains duplicate record IDs and cannot be imported safely." : {
       "extractionState" : "manual",
       "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "В этой резервной копии повторяются ID записей. Безопасный импорт невозможен."
-          }
-        },
         "az" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bu ehtiyat nüsxədə qeyd ID-ləri təkrarlanır. Təhlükəsiz idxal mümkün deyil."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В этой резервной копии повторяются ID записей. Безопасный импорт невозможен."
           }
         }
       }
@@ -10947,16 +10947,16 @@
     "This backup has conflicting category IDs." : {
       "extractionState" : "manual",
       "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "В резервной копии конфликтуют ID категорий."
-          }
-        },
         "az" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ehtiyat nüsxədə kateqoriya ID-ləri ziddiyyətlidir."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В резервной копии конфликтуют ID категорий."
           }
         }
       }
@@ -10964,16 +10964,16 @@
     "There are no new records to import." : {
       "extractionState" : "manual",
       "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Новых данных для импорта нет."
-          }
-        },
         "az" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "İdxal ediləcək yeni məlumat yoxdur."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новых данных для импорта нет."
           }
         }
       }
@@ -10981,16 +10981,16 @@
     "Goals, loans or reminders in this backup use a different main currency. Choose Replace all data to preserve their amounts." : {
       "extractionState" : "manual",
       "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Цели, кредиты или напоминания в копии используют другую основную валюту. Чтобы сохранить суммы корректно, выберите «Заменить все данные»."
-          }
-        },
         "az" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nüsxədəki məqsədlər, kreditlər və ya xatırlatmalar başqa əsas valyutadadır. Məbləğləri düzgün saxlamaq üçün «Bütün məlumatları əvəz et» seçin."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Цели, кредиты или напоминания в копии используют другую основную валюту. Чтобы сохранить суммы корректно, выберите «Заменить все данные»."
           }
         }
       }
@@ -10998,16 +10998,16 @@
     "Backup imported. Added %1$d transactions and %2$d other records. Recovery backup: %3$@." : {
       "extractionState" : "manual",
       "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Резервная копия импортирована. Операций: %1$d, других записей: %2$d. Копия для восстановления: %3$@."
-          }
-        },
         "az" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ehtiyat nüsxə idxal edildi. Əməliyyatlar: %1$d, digər qeydlər: %2$d. Bərpa nüsxəsi: %3$@."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Резервная копия импортирована. Операций: %1$d, других записей: %2$d. Копия для восстановления: %3$@."
           }
         }
       }
@@ -11015,16 +11015,16 @@
     "Add records with new IDs. Keep existing records and current app settings." : {
       "extractionState" : "manual",
       "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Добавить записи с новыми ID. Существующие записи и текущие настройки сохранятся."
-          }
-        },
         "az" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yeni ID-li qeydləri əlavə edin. Mövcud qeydlər və cari ayarlar saxlanır."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавить записи с новыми ID. Существующие записи и текущие настройки сохранятся."
           }
         }
       }
@@ -11032,16 +11032,16 @@
     "Create independent copies, including goals, loans, reminders and repeating entries. Repeating payments can also be duplicated." : {
       "extractionState" : "manual",
       "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Создать независимые копии, включая цели, кредиты, напоминания и повторы. Повторяющиеся платежи тоже могут дублироваться."
-          }
-        },
         "az" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Məqsədlər, kreditlər, xatırlatmalar və təkrarlanan qeydlər daxil olmaqla müstəqil surətlər yaradın. Təkrarlanan ödənişlər də təkrarlana bilər."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Создать независимые копии, включая цели, кредиты, напоминания и повторы. Повторяющиеся платежи тоже могут дублироваться."
           }
         }
       }
@@ -11049,16 +11049,16 @@
     "Restore the entire backup, including its budget settings. Current data is saved in a recovery backup first." : {
       "extractionState" : "manual",
       "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Полностью восстановить резервную копию вместе с настройками бюджета. Сначала текущие данные сохранятся в копию для восстановления."
-          }
-        },
         "az" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Büdcə ayarları daxil olmaqla bütün ehtiyat nüsxəni bərpa edin. Əvvəlcə cari məlumatlar bərpa nüsxəsinə saxlanır."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Полностью восстановить резервную копию вместе с настройками бюджета. Сначала текущие данные сохранятся в копию для восстановления."
           }
         }
       }
@@ -11066,16 +11066,16 @@
     "New goals, loans and other records" : {
       "extractionState" : "manual",
       "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Новые цели, кредиты и другие записи"
-          }
-        },
         "az" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yeni məqsədlər, kreditlər və digər qeydlər"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новые цели, кредиты и другие записи"
           }
         }
       }
@@ -11083,16 +11083,16 @@
     "New-only compares record IDs, not just amounts and dates." : {
       "extractionState" : "manual",
       "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Режим «Только новые» сравнивает ID записей, а не только суммы и даты."
-          }
-        },
         "az" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "«Yalnız yeni» rejimi təkcə məbləğ və tarixi deyil, qeyd ID-lərini müqayisə edir."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Режим «Только новые» сравнивает ID записей, а не только суммы и даты."
           }
         }
       }
@@ -11100,16 +11100,16 @@
     "JSON backups contain receipt references, not the photo or PDF files themselves." : {
       "extractionState" : "manual",
       "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Резервная копия JSON содержит ссылки на чеки, но не сами фотографии или PDF."
-          }
-        },
         "az" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "JSON ehtiyat nüsxəsində qəbzlərə istinadlar var, şəkil və PDF fayllarının özü yoxdur."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Резервная копия JSON содержит ссылки на чеки, но не сами фотографии или PDF."
           }
         }
       }
@@ -11117,16 +11117,16 @@
     "This replaces current transactions, goals, loans, reminders, categories and budget settings with the backup. A recovery backup must be saved first." : {
       "extractionState" : "manual",
       "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Текущие операции, цели, кредиты, напоминания, категории и настройки бюджета будут заменены данными из копии. Сначала обязательно создаётся копия для восстановления."
-          }
-        },
         "az" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cari əməliyyatlar, məqsədlər, kreditlər, xatırlatmalar, kateqoriyalar və büdcə ayarları ehtiyat nüsxə ilə əvəz ediləcək. Əvvəlcə bərpa nüsxəsi yaradılmalıdır."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Текущие операции, цели, кредиты, напоминания, категории и настройки бюджета будут заменены данными из копии. Сначала обязательно создаётся копия для восстановления."
           }
         }
       }
@@ -11134,16 +11134,16 @@
     "For backups and CSV files, choose only new records, add all records or replace all data. A recovery backup is saved before importing." : {
       "extractionState" : "manual",
       "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Для резервных копий и CSV можно выбрать только новые записи, добавить все или заменить все данные. Перед импортом создаётся копия для восстановления."
-          }
-        },
         "az" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ehtiyat nüsxə və CSV üçün yalnız yeni qeydləri, bütün qeydləri əlavə edə və ya bütün məlumatları əvəz edə bilərsiniz. İdxaldan əvvəl bərpa nüsxəsi yaradılır."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для резервных копий и CSV можно выбрать только новые записи, добавить все или заменить все данные. Перед импортом создаётся копия для восстановления."
           }
         }
       }
@@ -11151,16 +11151,16 @@
     "Undo import" : {
       "extractionState" : "manual",
       "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Отменить импорт"
-          }
-        },
         "az" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "İdxalı geri al"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отменить импорт"
           }
         }
       }
@@ -11168,16 +11168,224 @@
     "This backup contains invalid receipt filenames." : {
       "extractionState" : "manual",
       "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ehtiyat nüsxədə qəbz fayllarının adları etibarsızdır."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "В резервной копии указаны недопустимые имена файлов чеков."
           }
-        },
+        }
+      }
+    },
+    "A recovery backup is saved on this device before removal, including references to receipts. Use Restore removed data in Settings to recover it. This is not a permanent erase of recovery backups." : {
+      "extractionState" : "manual",
+      "localizations" : {
         "az" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ehtiyat nüsxədə qəbz fayllarının adları etibarsızdır."
+            "value" : "Silinmədən əvvəl bu cihazda qəbzlərə istinadlarla birlikdə bərpa nüsxəsi saxlanılır. Bərpa üçün Ayarlarda «Silinmiş məlumatları bərpa et» seçin. Bərpa nüsxələri həmişəlik silinmir."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перед удалением на устройстве сохраняется резервная копия со ссылками на чеки. Восстановить её можно в настройках кнопкой «Восстановить удалённые данные». Резервные копии восстановления не стираются."
+          }
+        }
+      }
+    },
+    "Data removed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Məlumatlar silindi"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Данные удалены"
+          }
+        }
+      }
+    },
+    "Import failed" : {
+      "comment" : "A title for an alert that indicates that an import failed.",
+      "isCommentAutoGenerated" : true
+    },
+    "Remove all data" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bütün məlumatları sil"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить все данные"
+          }
+        }
+      }
+    },
+    "Remove all entries, repeating entries, goals, loans, reminders, custom categories, category edits and import history. Reset budget settings. App language and voice preferences stay unchanged." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bütün qeydləri, təkrarları, məqsədləri, kreditləri, xatırlatmaları, şəxsi kateqoriyaları, kateqoriya dəyişikliklərini və idxal tarixçəsini sil. Büdcə ayarlarını sıfırla. Tətbiq dili və səs ayarları saxlanılır."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить все записи, повторения, цели, кредиты, напоминания, свои категории, изменения категорий и историю импорта. Сбросить настройки бюджета. Язык приложения и настройки голоса сохранятся."
+          }
+        }
+      }
+    },
+    "Remove all income, expenses, bills and repeating entries. Keep categories, goals, loans, reminders and settings. Goal and loan balances recalculate from their opening amounts." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bütün gəlirləri, xərcləri, hesabları və təkrarlanan qeydləri sil. Kateqoriyalar, məqsədlər, kreditlər, xatırlatmalar və ayarlar saxlanılır. Məqsəd və kredit balansları ilkin məbləğlərdən yenidən hesablanır."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить все доходы, расходы, счета и повторяющиеся записи. Категории, цели, кредиты, напоминания и настройки сохранятся. Балансы целей и кредитов пересчитаются от начальных сумм."
+          }
+        }
+      }
+    },
+    "Remove categories you created. Keep entries and amounts; move affected entries, repeating entries and reminders to Other. Keep built-in categories and their edits." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yaratdığınız kateqoriyaları sil. Qeydlər və məbləğlər saxlanılır; əlaqəli qeydlər, təkrarlar və xatırlatmalar «Digər» kateqoriyasına keçirilir. Daxili kateqoriyalar və dəyişiklikləri saxlanılır."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить созданные вами категории. Записи и суммы сохранятся; связанные записи, повторения и напоминания перейдут в «Другое». Встроенные категории и их изменения сохранятся."
+          }
+        }
+      }
+    },
+    "Remove custom categories only" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yalnız şəxsi kateqoriyaları sil"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить только свои категории"
+          }
+        }
+      }
+    },
+    "Remove data" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Məlumatları sil"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить данные"
+          }
+        }
+      }
+    },
+    "Remove entries only" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yalnız qeydləri sil"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить только записи"
+          }
+        }
+      }
+    },
+    "Remove selected data?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seçilmiş məlumatlar silinsin?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить выбранные данные?"
+          }
+        }
+      }
+    },
+    "Restore removed data" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Silinmiş məlumatları bərpa et"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Восстановить удалённые данные"
+          }
+        }
+      }
+    },
+    "You can recover the previous data using Restore removed data in Settings." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Əvvəlki məlumatları Ayarlarda «Silinmiş məlumatları bərpa et» ilə bərpa edə bilərsiniz."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прежние данные можно восстановить кнопкой «Восстановить удалённые данные» в настройках."
           }
         }
       }

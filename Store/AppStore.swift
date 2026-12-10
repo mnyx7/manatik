@@ -1205,7 +1205,7 @@ final class AppStore {
     }
 
     @discardableResult
-    func applyImport(_ pending: PendingImport, mode: CSVImportMode = .replaceAll) throws -> BackupImportResult {
+    func applyImport(_ pending: PendingImport, mode: CSVImportMode) throws -> BackupImportResult {
         guard !isPersistenceSuspended || mode == .replaceAll else { throw CSVImportFailure.unavailableStorage }
         let result = try BackupImportService.perform(current: state, incoming: pending.state, mode: mode,
                                                       fingerprint: pending.fingerprint, persistence: persistence, calendar: calendar)
@@ -1253,6 +1253,16 @@ final class AppStore {
             }
             return true
         }
+    }
+
+    @discardableResult
+    func removeData(_ scope: DataRemovalScope) throws -> URL {
+        guard !isPersistenceSuspended else { throw CSVImportFailure.unavailableStorage }
+        let result = try DataRemovalService.perform(current: state, scope: scope, persistence: persistence)
+        state = result.state
+        persistenceIssue = nil
+        mutated(persistChanges: false)
+        return result.snapshot
     }
 
     // MARK: - Persistence plumbing
