@@ -65,10 +65,6 @@ struct TransactionFormView: View {
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
 
-                    if viewModel.isAdding {
-                        saveButtons
-                    }
-
                     if viewModel.editingOccurrence != nil {
                         Button(role: .destructive) {
                             isShowingDeleteChoice = true
@@ -81,6 +77,29 @@ struct TransactionFormView: View {
                 }
                 .padding(.horizontal)
                 .padding(.bottom, 16)
+            }
+            .overlay(alignment: .bottom) {
+                if let confirmation = viewModel.savedConfirmation {
+                    SavedToastView(message: confirmation)
+                        .padding(.bottom, 12)
+                        .allowsHitTesting(false)
+                        .transition(.move(edge: .bottom).combined(with: .opacity))
+                        .task(id: confirmation) {
+                            do {
+                                try await Task.sleep(for: .seconds(1.6))
+                                viewModel.savedConfirmation = nil
+                            } catch {}
+                        }
+                }
+            }
+            .animation(.easeInOut(duration: 0.2), value: viewModel.savedConfirmation)
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                if viewModel.isAdding {
+                    saveAndAddAnotherButton
+                        .padding(.horizontal)
+                        .padding(.vertical, 8)
+                        .background(.regularMaterial)
+                }
             }
             .background(AppBackgroundView())
             .navigationTitle(viewModel.title)
@@ -206,18 +225,6 @@ struct TransactionFormView: View {
             ) {
                 deleteActions
             }
-            .overlay(alignment: .bottom) {
-                if let confirmation = viewModel.savedConfirmation {
-                    SavedToastView(message: confirmation)
-                        .padding(.bottom, 24)
-                        .transition(.move(edge: .bottom).combined(with: .opacity))
-                        .task {
-                            try? await Task.sleep(for: .seconds(1.6))
-                            viewModel.savedConfirmation = nil
-                        }
-                }
-            }
-            .animation(.easeInOut(duration: 0.2), value: viewModel.savedConfirmation)
         }
     }
 
@@ -463,7 +470,7 @@ struct TransactionFormView: View {
 
     // MARK: - Save
 
-    private var saveButtons: some View {
+    private var saveAndAddAnotherButton: some View {
         Button {
             attemptSave(thenDismiss: false)
         } label: {
@@ -475,7 +482,6 @@ struct TransactionFormView: View {
         .tint(viewModel.isFormValid ? accent : Color.secondary.opacity(0.35))
         .disabled(!viewModel.isFormValid)
         .animation(.smooth(duration: 0.2), value: viewModel.isFormValid)
-        .padding(.top, 2)
     }
 
     // MARK: - Delete
@@ -516,7 +522,9 @@ struct TransactionFormView: View {
     // MARK: - Actions
 
     private func attemptSave(thenDismiss: Bool) {
-        focusedField = nil
+        if thenDismiss {
+            focusedField = nil
+        }
 
         guard viewModel.draft() != nil else {
             viewModel.save()

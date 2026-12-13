@@ -84,9 +84,9 @@ final class TransactionFormViewModel {
         store.categories(for: type)
     }
 
-    /// The five the user reached for most recently, shown before the rest.
+    /// The seven the user reached for most recently, shown before the rest.
     var recentCategories: [TransactionCategory] {
-        store.recentCategories(for: type, limit: 5)
+        store.recentCategories(for: type, limit: 7)
     }
 
     var editingOccurrence: TransactionOccurrence? {

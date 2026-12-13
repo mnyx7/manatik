@@ -9,9 +9,8 @@ import SwiftUI
 
 /// Categories as tappable tiles.
 ///
-/// Collapsed, it shows the five you reach for most recently plus a tile that
-/// opens the rest, so the common case is one tap and the full list is never
-/// more than two.
+/// The collapsed grid has room for seven categories and a More tile across
+/// two rows.
 struct CategoryChipsView: View {
     let recent: [TransactionCategory]
     let all: [TransactionCategory]
@@ -24,7 +23,7 @@ struct CategoryChipsView: View {
     @State private var query = ""
     @FocusState private var isQueryFocused: Bool
 
-    private let columns = [GridItem(.adaptive(minimum: 80), spacing: 10)]
+    private let columns = Array(repeating: GridItem(.flexible(), spacing: 10), count: 4)
 
     private var matches: [TransactionCategory] {
         let term = query.trimmingCharacters(in: .whitespaces)
@@ -35,7 +34,7 @@ struct CategoryChipsView: View {
     }
 
     /// Always includes the current selection, even when it is not one of the
-    /// recent five, so the chosen category is never hidden behind "more".
+    /// recent seven, so the chosen category is never hidden behind More.
     private var collapsed: [TransactionCategory] {
         guard !recent.contains(where: { $0.id == selectedID }) else { return recent }
         guard let selected = all.first(where: { $0.id == selectedID }) else { return recent }
@@ -119,7 +118,7 @@ struct CategoryChipsView: View {
                 actionTile(systemImage: "chevron.up", title: "Less") {
                     withAnimation(.smooth(duration: 0.22)) { isExpanded = false }
                 }
-            } else if all.count > collapsed.count {
+            } else if all.count > collapsed.count || onAddNew != nil {
                 actionTile(systemImage: "ellipsis", title: "More") {
                     withAnimation(.smooth(duration: 0.22)) { isExpanded = true }
                 }
@@ -181,6 +180,7 @@ struct CategoryChipsView: View {
                     .font(.caption2.weight(.medium))
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
+                    .minimumScaleFactor(0.75)
             }
             .frame(maxWidth: .infinity)
             .frame(height: 70)
