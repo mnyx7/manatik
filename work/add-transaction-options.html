@@ -1,0 +1,78 @@
+<div id="muna-add-options" class="viz-carousel viz-dotted-background" aria-label="Варианты расположения кнопки" data-previous-label="Предыдущий вариант" data-next-label="Следующий вариант">
+  <section data-variant="Над клавиатурой"></section>
+  <section data-variant="Под суммой" hidden></section>
+</div>
+<style>
+  #muna-add-options .phone { color-scheme:light dark; box-sizing:border-box; max-width:355px; margin:12px auto; border:1px solid light-dark(#ddd9d2,#41413e); border-radius:26px; overflow:hidden; background:light-dark(#f7f5f1,#1c1c1b); color:light-dark(#242321,#f7f5f1); font:15px -apple-system,BlinkMacSystemFont,sans-serif; }
+  #muna-add-options header { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:14px; }
+  #muna-add-options header strong { font-size:16px; }
+  #muna-add-options .save { color:light-dark(#864334,#ffb19f); }
+  #muna-add-options .form { padding:0 14px; display:grid; gap:8px; }
+  #muna-add-options .row { display:flex; justify-content:space-between; align-items:center; gap:8px; background:light-dark(#fff,#2b2a28); border-radius:13px; padding:9px 12px; min-height:24px; }
+  #muna-add-options output { font-size:27px; font-variant-numeric:tabular-nums; }
+  #muna-add-options button { font:inherit; border:0; }
+  #muna-add-options .another { display:block; width:100%; min-height:44px; border-radius:14px; background:light-dark(#864334,#ffb19f); color:light-dark(#fff,#3b2019); font-weight:600; }
+  #muna-add-options .another:disabled { opacity:.45; }
+  #muna-add-options .dock { padding:8px 14px; border-top:1px solid light-dark(#dedbd6,#44413d); }
+  #muna-add-options .notice { min-height:18px; margin:6px 14px; text-align:center; color:light-dark(#315f47,#9dddba); font-size:13px; }
+  #muna-add-options .keyboard { padding:6px 7px 12px; background:light-dark(#dedfe5,#29292e); }
+  #muna-add-options .keys { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; }
+  #muna-add-options .keys button { background:light-dark(#fff,#49494f); color:light-dark(#17171a,#fff); border-radius:6px; min-height:44px; font-size:21px; }
+  #muna-add-options .done { text-align:right; padding:1px 8px 6px; }
+</style>
+<template id="muna-add-phone">
+  <div class="phone">
+    <header><span aria-hidden="true">×</span><strong>Add Transaction</strong><span class="save">Save</span></header>
+    <div class="form">
+      <div class="row"><span>Amount · AZN</span><output aria-label="Amount">24.50</output></div>
+      <div class="inline"></div>
+      <div class="row"><span>Category</span><span>Groceries</span></div>
+      <div class="row"><span>Repeat</span><span>Never</span></div>
+    </div>
+    <div class="notice" aria-live="polite"></div>
+    <div class="dock"></div>
+    <div class="keyboard" aria-label="Цифровая клавиатура">
+      <div class="done">Done</div>
+      <div class="keys"></div>
+    </div>
+  </div>
+</template>
+<script>
+  {
+    const root = document.getElementById("muna-add-options");
+    const template = document.getElementById("muna-add-phone");
+    for (const [index, variant] of Array.from(root.children).entries()) {
+      variant.append(template.content.cloneNode(true));
+      const amount = variant.querySelector("output");
+      const notice = variant.querySelector(".notice");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "another";
+      button.textContent = "Save and add another";
+      variant.querySelector(index === 0 ? ".dock" : ".inline").append(button);
+      variant.querySelector(index === 0 ? ".inline" : ".dock").remove();
+      let value = "24.50";
+      const update = () => {
+        amount.textContent = value || "0";
+        button.disabled = !(Number(value) > 0);
+      };
+      button.addEventListener("click", () => {
+        notice.textContent = "Saved · " + Number(value).toFixed(2) + " AZN";
+        value = "";
+        update();
+      });
+      for (const key of "123456789.0⌫") {
+        const digit = document.createElement("button");
+        digit.type = "button";
+        digit.textContent = key;
+        digit.addEventListener("click", () => {
+          if (key === "⌫") value = value.slice(0, -1);
+          else if (key !== "." || !value.includes(".")) value += key;
+          notice.textContent = "";
+          update();
+        });
+        variant.querySelector(".keys").append(digit);
+      }
+    }
+  }
+</script>
