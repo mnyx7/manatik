@@ -44,6 +44,13 @@ struct SettingsView: View {
             generalSection
             LanguageSettingsSection()
             PaymentRemindersSection(viewModel: viewModel)
+            Section {
+                NavigationLink {
+                    ApplePaySetupView()
+                } label: {
+                    Label("Apple Pay Logging", systemImage: "wallet.bifold")
+                }
+            }
             organiseSection
             backupSection
             feedbackSection

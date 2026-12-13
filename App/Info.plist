@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+    <key>ApplePayShortcutURL</key>
+    <string>https://www.icloud.com/shortcuts/b72f3182246c417fa40c22cc2ce6950e</string>
     <key>NSMicrophoneUsageDescription</key>
     <string>Muna uses the microphone to prepare an income, expense or bill from your voice. You review it before saving.</string>
     <key>NSSpeechRecognitionUsageDescription</key>

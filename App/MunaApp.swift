@@ -10,7 +10,7 @@ import SwiftUI
 @main
 struct MunaApp: App {
     @AppStorage("appLanguage") private var appLanguage = "system"
-    @State private var store = AppStore.makeForLaunch()
+    @State private var store = AppStore.shared
     @State private var reminderScheduler = ReminderScheduler()
     @State private var isShowingSplash = true
     @State private var links = AppLinks()
@@ -54,6 +54,9 @@ struct MunaApp: App {
 }
 
 extension AppStore {
+    // The app and its Shortcuts actions must write through the same ledger.
+    static let shared = makeForLaunch()
+
     /// The store the app launches with. In Debug a `-qa-seed` launch argument
     /// swaps in in-memory demo data, so screenshot runs never touch the real
     /// file in Documents.

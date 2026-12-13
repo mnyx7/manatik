@@ -616,6 +616,25 @@ final class AppStore {
 
     // MARK: - Transactions
 
+    func logShortcutExpense(amount: Decimal, merchant: String, currency: Currency) throws {
+        guard !isPersistenceSuspended else {
+            throw CocoaError(.fileWriteNoPermission)
+        }
+
+        var candidate = state
+        candidate.transactions.append(Transaction(
+            amount: amount,
+            note: merchant,
+            categoryID: postingCategoryID("other"),
+            type: .expense,
+            date: .now,
+            currency: currency
+        ))
+        try persistence.save(candidate)
+        state = candidate
+        mutated(persistChanges: false)
+    }
+
     @discardableResult
     func addTransaction(_ draft: TransactionDraft) -> UUID? {
         if draft.recurrenceRule.repeats {

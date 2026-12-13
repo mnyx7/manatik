@@ -1,199 +1,6 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "Couldn’t merge categories" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Не удалось объединить категории"
-          }
-        },
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kateqoriyaları birləşdirmək mümkün olmadı"
-          }
-        }
-      }
-    },
-    "Keep original names in history" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Сохранить прежние названия в истории"
-          }
-        },
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tarixçədə əvvəlki adları saxla"
-          }
-        }
-      }
-    },
-    "Merge" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Объединить"
-          }
-        },
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Birləşdir"
-          }
-        }
-      }
-    },
-    "Merge Categories" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Объединение категорий"
-          }
-        },
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kateqoriyaları birləşdir"
-          }
-        }
-      }
-    },
-    "Merge categories?" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Объединить категории?"
-          }
-        },
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kateqoriyalar birləşdirilsin?"
-          }
-        }
-      }
-    },
-    "Merged category name" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Название итоговой категории"
-          }
-        },
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Birləşdirilmiş kateqoriyanın adı"
-          }
-        }
-      }
-    },
-    "Muna couldn’t save the merge. Your categories and entries are unchanged." : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Не удалось сохранить объединение. Категории и операции остались прежними."
-          }
-        },
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Birləşdirməni saxlamaq mümkün olmadı. Kateqoriyalar və əməliyyatlar əvvəlki kimi qaldı."
-          }
-        }
-      }
-    },
-    "New entries will use “%@”. All existing entries will be kept." : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Для новых операций будет доступна категория «%@». Все существующие операции сохранятся."
-          }
-        },
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yeni əməliyyatlar üçün «%@» kateqoriyası əlçatan olacaq. Bütün mövcud əməliyyatlar saxlanılacaq."
-          }
-        }
-      }
-    },
-    "Original category" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Прежняя категория"
-          }
-        },
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Əvvəlki kateqoriya"
-          }
-        }
-      }
-    },
-    "Reports group all affected entries under the merged category." : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "В отчётах все эти операции будут в итоговой категории."
-          }
-        },
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hesabatlarda bütün bu əməliyyatlar birləşdirilmiş kateqoriyada göstəriləcək."
-          }
-        }
-      }
-    },
-    "Saved entries stay in history and reports. Deleted built-in categories keep their names. Deleted custom categories appear as Other in reports and in history unless the entry has a saved original name." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Saxlanmış əməliyyatlar tarixçədə və hesabatlarda qalır. Silinmiş standart kateqoriyaların adları saxlanılır. Silinmiş fərdi kateqoriyalar hesabatlarda və əməliyyatın ilkin adı saxlanmayıbsa, tarixçədə «Digər» kimi göstərilir."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Сохранённые операции остаются в истории и отчётах. Удалённые встроенные категории сохраняют названия. Удалённые пользовательские категории отображаются как «Другое» в отчётах и в истории, если у операции не сохранено исходное название."
-          }
-        }
-      }
-    },
-    "Select at least two categories" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Выберите минимум две категории"
-          }
-        },
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ən azı iki kateqoriya seçin"
-          }
-        }
-      }
-    },
     "" : {
       "shouldTranslate" : false
     },
@@ -590,6 +397,10 @@
         }
       }
     },
+    "%lld." : {
+      "comment" : "A step indicator. The argument is the step number.",
+      "isCommentAutoGenerated" : true
+    },
     "%lld%%" : {
       "comment" : "A percentage sign.",
       "isCommentAutoGenerated" : true,
@@ -622,6 +433,10 @@
           }
         }
       }
+    },
+    "8.50 AZN" : {
+      "comment" : "Value of an expense amount.",
+      "isCommentAutoGenerated" : true
     },
     "A copy of the unreadable file was kept as %@." : {
       "extractionState" : "manual",
@@ -670,6 +485,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Новая диктовка заменит текст ниже."
+          }
+        }
+      }
+    },
+    "A recovery backup is saved on this device before removal, including references to receipts. Use Restore removed data in Settings to recover it. This is not a permanent erase of recovery backups." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Silinmədən əvvəl bu cihazda qəbzlərə istinadlarla birlikdə bərpa nüsxəsi saxlanılır. Bərpa üçün Ayarlarda «Silinmiş məlumatları bərpa et» seçin. Bərpa nüsxələri həmişəlik silinmir."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перед удалением на устройстве сохраняется резервная копия со ссылками на чеки. Восстановить её можно в настройках кнопкой «Восстановить удалённые данные». Резервные копии восстановления не стираются."
           }
         }
       }
@@ -965,6 +797,22 @@
         }
       }
     },
+    "Add Apple Pay Shortcut" : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Pay qısayolunu əlavə et"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавить команду Apple Pay"
+          }
+        }
+      }
+    },
     "Add income or expense" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1064,6 +912,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Добавляйте и удаляйте свои категории здесь или кнопкой Новая при вводе суммы."
+          }
+        }
+      }
+    },
+    "Add records with new IDs. Keep existing records and current app settings." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeni ID-li qeydləri əlavə edin. Mövcud qeydlər və cari ayarlar saxlanır."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавить записи с новыми ID. Существующие записи и текущие настройки сохранятся."
           }
         }
       }
@@ -1170,6 +1035,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Добавлено записей: %d."
+          }
+        }
+      }
+    },
+    "After adding the shortcut, select your Wallet cards and turn on Automation." : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qısayolu əlavə etdikdən sonra Wallet kartlarınızı seçin və avtomatlaşdırmanı aktiv edin."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавьте команду, выберите карты Wallet и включите автоматизацию."
+          }
+        }
+      }
+    },
+    "After your next Apple Pay tap, check Activity in Muna for the new expense." : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Növbəti Apple Pay ödənişindən sonra yeni xərcin Muna tarixçəsində göründüyünü yoxlayın."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "После следующей оплаты Apple Pay проверьте, появился ли расход в истории Muna."
           }
         }
       }
@@ -1414,6 +1311,22 @@
         }
       }
     },
+    "Amount and Merchant show blue Wallet icons." : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Məbləğ və Satıcı sahələrində mavi Wallet nişanları görünür."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рядом с суммой и продавцом видны синие значки Wallet."
+          }
+        }
+      }
+    },
     "Amount cannot exceed %@." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1500,6 +1413,38 @@
         }
       }
     },
+    "Apple Pay expense" : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Pay xərci"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Расход Apple Pay"
+          }
+        }
+      }
+    },
+    "Apple Pay Logging" : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Pay xərclərinin avtomatik qeydi"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Автозапись Apple Pay"
+          }
+        }
+      }
+    },
     "Apply range" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1564,6 +1509,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Автоматически"
+          }
+        }
+      }
+    },
+    "Automation" : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avtomatlaşdırma"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Автоматизация"
+          }
+        }
+      }
+    },
+    "Automation is green." : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avtomatlaşdırma düyməsi yaşıldır."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переключатель автоматизации зелёный."
           }
         }
       }
@@ -1670,6 +1647,10 @@
         }
       }
     },
+    "AZN" : {
+      "comment" : "Currency code for the example transaction.",
+      "isCommentAutoGenerated" : true
+    },
     "Back to today" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1717,6 +1698,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Копия импортирована."
+          }
+        }
+      }
+    },
+    "Backup imported. Added %1$d transactions and %2$d other records. Recovery backup: %3$@." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ehtiyat nüsxə idxal edildi. Əməliyyatlar: %1$d, digər qeydlər: %2$d. Bərpa nüsxəsi: %3$@."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Резервная копия импортирована. Операций: %1$d, других записей: %2$d. Копия для восстановления: %3$@."
           }
         }
       }
@@ -3286,6 +3284,22 @@
         }
       }
     },
+    "Check Your Setup" : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quraşdırmanı yoxlayın"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверьте настройку"
+          }
+        }
+      }
+    },
     "Choose how much of the series to remove. Past entries you keep stay in your history." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3544,6 +3558,22 @@
         }
       }
     },
+    "Copy AI Prompt" : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Süni intellekt sorğusunu kopyala"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скопировать запрос для ИИ"
+          }
+        }
+      }
+    },
     "Could not attach" : {
       "comment" : "The title of an alert that appears when a file can't be attached.",
       "isCommentAutoGenerated" : true,
@@ -3592,6 +3622,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Не удалось прочитать данные"
+          }
+        }
+      }
+    },
+    "Couldn’t merge categories" : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kateqoriyaları birləşdirmək mümkün olmadı"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось объединить категории"
+          }
+        }
+      }
+    },
+    "Couldn’t open Shortcuts" : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qısayolları açmaq mümkün olmadı"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось открыть «Команды»"
           }
         }
       }
@@ -3650,6 +3712,56 @@
         }
       }
     },
+    "Create a blank automation and add Muna’s Log Expense action." : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boş avtomatlaşdırma yaradın və Muna-nın «Xərci qeyd et» əməlini əlavə edin."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Создайте пустую автоматизацию и добавьте действие Muna «Записать расход»."
+          }
+        }
+      }
+    },
+    "Create a Wallet automation that runs when I tap a card. Add Muna’s Log Expense action. Set Amount to the Wallet transaction’s Amount and Merchant to the transaction’s Merchant. Set Currency Code to AZN." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kartla terminalda ödəniş etdikdə başlayan Wallet avtomatlaşdırması yarat. Muna-nın «Xərci qeyd et» əməlini əlavə et. Məbləğ və Satıcı sahələrinə Wallet tranzaksiyasından uyğun dəyərləri yerləşdir. Valyuta kodunu AZN olaraq təyin et."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Создай автоматизацию Wallet, которая запускается при оплате картой у терминала. Добавь действие Muna «Записать расход». Передай в поля «Сумма» и «Продавец» соответствующие значения из транзакции Wallet. В поле «Код валюты» укажи AZN."
+          }
+        }
+      }
+    },
+    "Create independent copies, including goals, loans, reminders and repeating entries. Repeating payments can also be duplicated." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Məqsədlər, kreditlər, xatırlatmalar və təkrarlanan qeydlər daxil olmaqla müstəqil surətlər yaradın. Təkrarlanan ödənişlər də təkrarlana bilər."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Создать независимые копии, включая цели, кредиты, напоминания и повторы. Повторяющиеся платежи тоже могут дублироваться."
+          }
+        }
+      }
+    },
     "Create one" : {
       "comment" : "A button that creates a new category when pressed.",
       "isCommentAutoGenerated" : true,
@@ -3681,6 +3793,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Валюта"
+          }
+        }
+      }
+    },
+    "Currency Code" : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valyuta kodu"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Код валюты"
           }
         }
       }
@@ -3732,6 +3860,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "График расходов по дням"
+          }
+        }
+      }
+    },
+    "Data removed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Məlumatlar silindi"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Данные удалены"
           }
         }
       }
@@ -3969,6 +4114,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Удалить только эту"
+          }
+        }
+      }
+    },
+    "Delete Show Shortcut Input if it appears. Search for Log Expense and choose the Muna action." : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qısayolun girişini göstərən əməl varsa, onu silin. «Xərci qeyd et» ifadəsini axtarın və Muna əməlini seçin."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Если видите действие «Показать входные данные команды», удалите его. Найдите «Записать расход» и выберите действие Muna."
           }
         }
       }
@@ -4330,6 +4491,22 @@
         }
       }
     },
+    "Editor" : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redaktor"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Редактор"
+          }
+        }
+      }
+    },
     "Education" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4398,6 +4575,22 @@
         }
       }
     },
+    "Enter a currency code such as AZN." : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valyuta kodu daxil edin, məsələn, AZN."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите код валюты, например AZN."
+          }
+        }
+      }
+    },
     "Enter a day number." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4411,6 +4604,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Введите номер дня."
+          }
+        }
+      }
+    },
+    "Enter an amount greater than zero." : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sıfırdan böyük məbləğ daxil edin."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите сумму больше нуля."
           }
         }
       }
@@ -4776,6 +4985,23 @@
         }
       }
     },
+    "For backups and CSV files, choose only new records, add all records or replace all data. A recovery backup is saved before importing." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ehtiyat nüsxə və CSV üçün yalnız yeni qeydləri, bütün qeydləri əlavə edə və ya bütün məlumatları əvəz edə bilərsiniz. İdxaldan əvvəl bərpa nüsxəsi yaradılır."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для резервных копий и CSV можно выбрать только новые записи, добавить все или заменить все данные. Перед импортом создаётся копия для восстановления."
+          }
+        }
+      }
+    },
     "For example: Car loan" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5082,6 +5308,23 @@
         }
       }
     },
+    "Goals, loans or reminders in this backup use a different main currency. Choose Replace all data to preserve their amounts." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nüsxədəki məqsədlər, kreditlər və ya xatırlatmalar başqa əsas valyutadadır. Məbləğləri düzgün saxlamaq üçün «Bütün məlumatları əvəz et» seçin."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Цели, кредиты или напоминания в копии используют другую основную валюту. Чтобы сохранить суммы корректно, выберите «Заменить все данные»."
+          }
+        }
+      }
+    },
     "good afternoon ✿" : {
       "comment" : "Home greeting",
       "extractionState" : "manual",
@@ -5377,6 +5620,22 @@
         }
       }
     },
+    "If Describe a Shortcut is available, paste this prompt there. Then check the Wallet trigger and both fields against the example above." : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qısayolu təsvir etmək seçimi mövcuddursa, bu sorğunu oraya yapışdırın. Sonra Wallet tetikleyicisini və hər iki sahəni yuxarıdakı nümunə ilə müqayisə edin."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Если доступен пункт «Опишите команду», вставьте туда этот запрос. Сверьте триггер Wallet и оба поля с примером выше."
+          }
+        }
+      }
+    },
     "Import a backup" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5427,6 +5686,10 @@
           }
         }
       }
+    },
+    "Import failed" : {
+      "comment" : "A title for an alert that indicates that an import failed.",
+      "isCommentAutoGenerated" : true
     },
     "Import failed: %@" : {
       "extractionState" : "manual",
@@ -5532,6 +5795,22 @@
         }
       }
     },
+    "In Amount, tap Select Variable and choose Transaction under the Wallet trigger. Tap the blue token and choose Get → Amount. Expand Muna’s action and repeat for Merchant. Enter your currency code, such as AZN." : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Məbləğ sahəsində «Dəyişən seç» düyməsinə toxunun və Wallet altında Tranzaksiyanı seçin. Mavi dəyişənə toxunub Məbləği seçin. Muna əməlini genişləndirin və Satıcı üçün təkrarlayın. Valyuta kodunu daxil edin, məsələn, AZN."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В поле «Сумма» нажмите «Выбрать переменную» и выберите «Транзакция» под триггером Wallet. Нажмите синюю переменную и выберите «Получить → Сумма». Разверните действие Muna и повторите для продавца. Введите код валюты, например AZN."
+          }
+        }
+      }
+    },
     "In progress" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5545,6 +5824,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "В процессе"
+          }
+        }
+      }
+    },
+    "In Shortcuts, open Automation, tap + (or New Automation), then look for Wallet or Transaction." : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qısayollarda «Avtomatlaşdırma» bölməsini açın, + və ya «Yeni avtomatlaşdırma» düyməsinə toxunun və Wallet və ya «Tranzaksiya»nı axtarın."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В «Командах» откройте «Автоматизация», нажмите + или «Новая автоматизация» и найдите Wallet или «Транзакция»."
           }
         }
       }
@@ -5686,6 +5981,23 @@
         }
       }
     },
+    "JSON backups contain receipt references, not the photo or PDF files themselves." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "JSON ehtiyat nüsxəsində qəbzlərə istinadlar var, şəkil və PDF fayllarının özü yoxdur."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Резервная копия JSON содержит ссылки на чеки, но не сами фотографии или PDF."
+          }
+        }
+      }
+    },
     "Jump to today" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5733,6 +6045,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Оставьте пример фразы или скройте его для более простого экрана."
+          }
+        }
+      }
+    },
+    "Keep original names in history" : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarixçədə əvvəlki adları saxla"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранить прежние названия в истории"
           }
         }
       }
@@ -6000,6 +6328,41 @@
         }
       }
     },
+    "Log ${amount} ${currencyCode} in Muna" : {
+
+    },
+    "Log Expense" : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xərci qeyd et"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Записать расход"
+          }
+        }
+      }
+    },
+    "Log new Apple Pay taps on this iPhone with a one-time setup in Shortcuts." : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu iPhone ilə terminalda edilən yeni Apple Pay ödənişlərini qeyd etmək üçün Qısayolları bir dəfə quraşdırın."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Один раз настройте «Команды», чтобы записывать новые оплаты Apple Pay у терминала с этого iPhone."
+          }
+        }
+      }
+    },
     "Main currency" : {
       "comment" : "A label displayed above the user's main currency.",
       "extractionState" : "manual",
@@ -6066,6 +6429,86 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Отметить закрытым"
+          }
+        }
+      }
+    },
+    "Merchant" : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Satıcı"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продавец"
+          }
+        }
+      }
+    },
+    "Merge" : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Birləşdir"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Объединить"
+          }
+        }
+      }
+    },
+    "Merge Categories" : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kateqoriyaları birləşdir"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Объединение категорий"
+          }
+        }
+      }
+    },
+    "Merge categories?" : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kateqoriyalar birləşdirilsin?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Объединить категории?"
+          }
+        }
+      }
+    },
+    "Merged category name" : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Birləşdirilmiş kateqoriyanın adı"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Название итоговой категории"
           }
         }
       }
@@ -6225,6 +6668,22 @@
         }
       }
     },
+    "More Setup Options" : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digər quraşdırma üsulları"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Другие способы настройки"
+          }
+        }
+      }
+    },
     "More than just tracking expenses, Muna is a cozy home for your money — a place where every penny feels valued, saving feels effortless, and financial wellbeing feels natural." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6280,6 +6739,10 @@
       "extractionState" : "manual",
       "shouldTranslate" : false
     },
+    "Muna" : {
+      "comment" : "A label for the Muna app.",
+      "isCommentAutoGenerated" : true
+    },
     "Muna — A Softer Way to Save. ✨" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6310,6 +6773,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "muna не смогла сохранить данные: %@\n\nЭкспортируйте резервную копию из настроек, прежде чем закрыть приложение."
+          }
+        }
+      }
+    },
+    "Muna couldn’t save the expense." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muna xərci yadda saxlaya bilmədi."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muna не удалось сохранить расход."
+          }
+        }
+      }
+    },
+    "Muna couldn’t save the merge. Your categories and entries are unchanged." : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Birləşdirməni saxlamaq mümkün olmadı. Kateqoriyalar və əməliyyatlar əvvəlki kimi qaldı."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось сохранить объединение. Категории и операции остались прежними."
           }
         }
       }
@@ -6539,6 +7035,22 @@
         }
       }
     },
+    "New entries will use “%@”. All existing entries will be kept." : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeni əməliyyatlar üçün «%@» kateqoriyası əlçatan olacaq. Bütün mövcud əməliyyatlar saxlanılacaq."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для новых операций будет доступна категория «%@». Все существующие операции сохранятся."
+          }
+        }
+      }
+    },
     "New Entry" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6573,6 +7085,23 @@
         }
       }
     },
+    "New goals, loans and other records" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeni məqsədlər, kreditlər və digər qeydlər"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новые цели, кредиты и другие записи"
+          }
+        }
+      }
+    },
     "New Loan" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6603,6 +7132,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Новое напоминание"
+          }
+        }
+      }
+    },
+    "New-only compares record IDs, not just amounts and dates." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«Yalnız yeni» rejimi təkcə məbləğ və tarixi deyil, qeyd ID-lərini müqayisə edir."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Режим «Только новые» сравнивает ID записей, а не только суммы и даты."
           }
         }
       }
@@ -7343,6 +7889,38 @@
         }
       }
     },
+    "Open Shortcuts" : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qısayolları aç"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть «Команды»"
+          }
+        }
+      }
+    },
+    "Open Shortcuts → Automation → +. If Describe a Shortcut appears, tap Editor. In the editor, tap Automation and choose Wallet under Apps." : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qısayollar → Avtomatlaşdırma → + bölməsini açın. Qısayolu təsvir etmək təklif olunarsa, redaktoru açın. Redaktorda Avtomatlaşdırmaya toxunun və tətbiqlər bölməsində Wallet-i seçin."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Откройте «Команды» → «Автоматизация» → «+». Если появится «Опишите команду», нажмите «Редактор». В редакторе нажмите «Автоматизация» и выберите Wallet в разделе приложений."
+          }
+        }
+      }
+    },
     "Open voice with +" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7492,6 +8070,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Организация"
+          }
+        }
+      }
+    },
+    "Original category" : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Əvvəlki kateqoriya"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прежняя категория"
           }
         }
       }
@@ -8114,6 +8708,22 @@
         }
       }
     },
+    "Prompt Copied" : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sorğu kopyalandı"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запрос скопирован"
+          }
+        }
+      }
+    },
     "Quick add" : {
       "comment" : "A section header for quick adding money.",
       "isCommentAutoGenerated" : true,
@@ -8407,6 +9017,57 @@
         }
       }
     },
+    "Remove all data" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bütün məlumatları sil"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить все данные"
+          }
+        }
+      }
+    },
+    "Remove all entries, repeating entries, goals, loans, reminders, custom categories, category edits and import history. Reset budget settings. App language and voice preferences stay unchanged." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bütün qeydləri, təkrarları, məqsədləri, kreditləri, xatırlatmaları, şəxsi kateqoriyaları, kateqoriya dəyişikliklərini və idxal tarixçəsini sil. Büdcə ayarlarını sıfırla. Tətbiq dili və səs ayarları saxlanılır."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить все записи, повторения, цели, кредиты, напоминания, свои категории, изменения категорий и историю импорта. Сбросить настройки бюджета. Язык приложения и настройки голоса сохранятся."
+          }
+        }
+      }
+    },
+    "Remove all income, expenses, bills and repeating entries. Keep categories, goals, loans, reminders and settings. Goal and loan balances recalculate from their opening amounts." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bütün gəlirləri, xərcləri, hesabları və təkrarlanan qeydləri sil. Kateqoriyalar, məqsədlər, kreditlər, xatırlatmalar və ayarlar saxlanılır. Məqsəd və kredit balansları ilkin məbləğlərdən yenidən hesablanır."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить все доходы, расходы, счета и повторяющиеся записи. Категории, цели, кредиты, напоминания и настройки сохранятся. Балансы целей и кредитов пересчитаются от начальных сумм."
+          }
+        }
+      }
+    },
     "Remove attachment" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8424,6 +9085,74 @@
         }
       }
     },
+    "Remove categories you created. Keep entries and amounts; move affected entries, repeating entries and reminders to Other. Keep built-in categories and their edits." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yaratdığınız kateqoriyaları sil. Qeydlər və məbləğlər saxlanılır; əlaqəli qeydlər, təkrarlar və xatırlatmalar «Digər» kateqoriyasına keçirilir. Daxili kateqoriyalar və dəyişiklikləri saxlanılır."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить созданные вами категории. Записи и суммы сохранятся; связанные записи, повторения и напоминания перейдут в «Другое». Встроенные категории и их изменения сохранятся."
+          }
+        }
+      }
+    },
+    "Remove custom categories only" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yalnız şəxsi kateqoriyaları sil"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить только свои категории"
+          }
+        }
+      }
+    },
+    "Remove data" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Məlumatları sil"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить данные"
+          }
+        }
+      }
+    },
+    "Remove entries only" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yalnız qeydləri sil"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить только записи"
+          }
+        }
+      }
+    },
     "Remove from Bills" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8437,6 +9166,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Убрать из счетов"
+          }
+        }
+      }
+    },
+    "Remove selected data?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seçilmiş məlumatlar silinsin?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить выбранные данные?"
           }
         }
       }
@@ -8628,6 +9374,22 @@
         }
       }
     },
+    "Reports group all affected entries under the merged category." : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hesabatlarda bütün bu əməliyyatlar birləşdirilmiş kateqoriyada göstəriləcək."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В отчётах все эти операции будут в итоговой категории."
+          }
+        }
+      }
+    },
     "Reset to the original order" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8675,6 +9437,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ресторан"
+          }
+        }
+      }
+    },
+    "Restore removed data" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Silinmiş məlumatları bərpa et"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Восстановить удалённые данные"
+          }
+        }
+      }
+    },
+    "Restore the entire backup, including its budget settings. Current data is saved in a recovery backup first." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Büdcə ayarları daxil olmaqla bütün ehtiyat nüsxəni bərpa edin. Əvvəlcə cari məlumatlar bərpa nüsxəsinə saxlanır."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Полностью восстановить резервную копию вместе с настройками бюджета. Сначала текущие данные сохранятся в копию для восстановления."
           }
         }
       }
@@ -8750,6 +9546,22 @@
         }
       }
     },
+    "Run Immediately" : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dərhal işə sal"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запускать немедленно"
+          }
+        }
+      }
+    },
     "Salary" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8780,6 +9592,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сохранить"
+          }
+        }
+      }
+    },
+    "Save an expense to Muna." : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xərci Muna-da yadda saxlayır."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохраняет расход в Muna."
           }
         }
       }
@@ -8865,6 +9693,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сохранено как счёт"
+          }
+        }
+      }
+    },
+    "Saved entries stay in history and reports. Deleted built-in categories keep their names. Deleted custom categories appear as Other in reports and in history unless the entry has a saved original name." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saxlanmış əməliyyatlar tarixçədə və hesabatlarda qalır. Silinmiş standart kateqoriyaların adları saxlanılır. Silinmiş fərdi kateqoriyalar hesabatlarda və əməliyyatın ilkin adı saxlanmayıbsa, tarixçədə «Digər» kimi göstərilir."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранённые операции остаются в истории и отчётах. Удалённые встроенные категории сохраняют названия. Удалённые пользовательские категории отображаются как «Другое» в отчётах и в истории, если у операции не сохранено исходное название."
           }
         }
       }
@@ -9092,6 +9937,22 @@
         }
       }
     },
+    "Select at least two categories" : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ən azı iki kateqoriya seçin"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите минимум две категории"
+          }
+        }
+      }
+    },
     "Select categories" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -9122,6 +9983,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Выбор периода"
+          }
+        }
+      }
+    },
+    "Select your Wallet cards and choose Run Immediately." : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wallet kartlarınızı seçin və «Dərhal işə sal» seçiminə toxunun."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите карты Wallet и нажмите «Запускать немедленно»."
           }
         }
       }
@@ -9229,6 +10106,22 @@
         }
       }
     },
+    "Set Up Manually" : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Əl ilə quraşdır"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настроить вручную"
+          }
+        }
+      }
+    },
     "Settings" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -9276,6 +10169,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Погашено: %@"
+          }
+        }
+      }
+    },
+    "Setup" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quraşdırma"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройка"
           }
         }
       }
@@ -9762,6 +10672,38 @@
         }
       }
     },
+    "Tap Any Card to choose your cards. Expand the Wallet trigger and turn on Automation." : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kartlarınızı seçmək üçün «İstənilən kart» seçiminə toxunun. Wallet tetikleyicisini genişləndirin və avtomatlaşdırmanı aktiv edin."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нажмите «Любая карта», чтобы выбрать карты. Разверните триггер Wallet и включите автоматизацию."
+          }
+        }
+      }
+    },
+    "Tap Back to save. After your next in-store Apple Pay purchase, look for the expense in Muna’s Activity." : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yadda saxlamaq üçün geri qayıdın. Növbəti Apple Pay terminal ödənişindən sonra xərci Muna tarixçəsində yoxlayın."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нажмите «Назад», чтобы сохранить. После следующей оплаты Apple Pay у терминала проверьте расход в истории Muna."
+          }
+        }
+      }
+    },
     "Tap Edit, then drag to reorder. Categories marked “both” appear in Expense and Income. Hidden categories stay out of the pickers but keep the entries already filed under them." : {
       "comment" : "A description of the category manager.",
       "isCommentAutoGenerated" : true,
@@ -10057,6 +10999,23 @@
         }
       }
     },
+    "There are no new records to import." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İdxal ediləcək yeni məlumat yoxdur."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новых данных для импорта нет."
+          }
+        }
+      }
+    },
     "These are the categories you can pick when adding an expense." : {
       "comment" : "A description of the categories that can be selected when adding an expense.",
       "isCommentAutoGenerated" : true,
@@ -10140,6 +11099,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Этот платёж также будет удалён из истории погашения кредита."
+          }
+        }
+      }
+    },
+    "This backup contains duplicate record IDs and cannot be imported safely." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu ehtiyat nüsxədə qeyd ID-ləri təkrarlanır. Təhlükəsiz idxal mümkün deyil."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В этой резервной копии повторяются ID записей. Безопасный импорт невозможен."
+          }
+        }
+      }
+    },
+    "This backup contains invalid receipt filenames." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ehtiyat nüsxədə qəbz fayllarının adları etibarsızdır."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В резервной копии указаны недопустимые имена файлов чеков."
+          }
+        }
+      }
+    },
+    "This backup has conflicting category IDs." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ehtiyat nüsxədə kateqoriya ID-ləri ziddiyyətlidir."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В резервной копии конфликтуют ID категорий."
           }
         }
       }
@@ -10327,6 +11337,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Это только запись операции. Суммы в целях накоплений и остатки по кредитам не изменятся."
+          }
+        }
+      }
+    },
+    "This replaces current transactions, goals, loans, reminders, categories and budget settings with the backup. A recovery backup must be saved first." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cari əməliyyatlar, məqsədlər, kreditlər, xatırlatmalar, kateqoriyalar və büdcə ayarları ehtiyat nüsxə ilə əvəz ediləcək. Əvvəlcə bərpa nüsxəsi yaradılmalıdır."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Текущие операции, цели, кредиты, напоминания, категории и настройки бюджета будут заменены данными из копии. Сначала обязательно создаётся копия для восстановления."
           }
         }
       }
@@ -10586,6 +11613,23 @@
         }
       }
     },
+    "Undo import" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İdxalı geri al"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отменить импорт"
+          }
+        }
+      }
+    },
     "Unmark" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -10671,6 +11715,22 @@
         }
       }
     },
+    "Use a separate automation for cards that need a different currency code." : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fərqli valyuta kodu tələb edən kartlar üçün ayrıca avtomatlaşdırma yaradın."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для карт с другим кодом валюты создайте отдельную автоматизацию."
+          }
+        }
+      }
+    },
     "Use one currency per entry." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -10684,6 +11744,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Используйте одну валюту для одной записи."
+          }
+        }
+      }
+    },
+    "Use the transaction’s Amount and Merchant for the matching fields. Enter the currency code, for example AZN, and save." : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tranzaksiyanın məbləğini və satıcısını uyğun sahələrə əlavə edin. Valyuta kodunu, məsələn, AZN yazın və yadda saxlayın."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подставьте сумму и продавца из транзакции в соответствующие поля. Укажите код валюты, например AZN, и сохраните."
           }
         }
       }
@@ -10839,6 +11915,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Голосовой ввод"
+          }
+        }
+      }
+    },
+    "Wallet / Transaction" : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wallet / Tranzaksiya"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wallet / Транзакция"
+          }
+        }
+      }
+    },
+    "Wallet card" : {
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wallet kartı"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Карта Wallet"
           }
         }
       }
@@ -11026,6 +12134,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Перед продолжением текст можно исправить."
+          }
+        }
+      }
+    },
+    "You can recover the previous data using Restore removed data in Settings." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "az" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Əvvəlki məlumatları Ayarlarda «Silinmiş məlumatları bərpa et» ilə bərpa edə bilərsiniz."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прежние данные можно восстановить кнопкой «Восстановить удалённые данные» в настройках."
           }
         }
       }
@@ -11233,469 +12358,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Здесь появится текст. Можно ввести его вручную."
-          }
-        }
-      }
-    },
-    "This backup contains duplicate record IDs and cannot be imported safely." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bu ehtiyat nüsxədə qeyd ID-ləri təkrarlanır. Təhlükəsiz idxal mümkün deyil."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "В этой резервной копии повторяются ID записей. Безопасный импорт невозможен."
-          }
-        }
-      }
-    },
-    "This backup has conflicting category IDs." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ehtiyat nüsxədə kateqoriya ID-ləri ziddiyyətlidir."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "В резервной копии конфликтуют ID категорий."
-          }
-        }
-      }
-    },
-    "There are no new records to import." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "İdxal ediləcək yeni məlumat yoxdur."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Новых данных для импорта нет."
-          }
-        }
-      }
-    },
-    "Goals, loans or reminders in this backup use a different main currency. Choose Replace all data to preserve their amounts." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nüsxədəki məqsədlər, kreditlər və ya xatırlatmalar başqa əsas valyutadadır. Məbləğləri düzgün saxlamaq üçün «Bütün məlumatları əvəz et» seçin."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Цели, кредиты или напоминания в копии используют другую основную валюту. Чтобы сохранить суммы корректно, выберите «Заменить все данные»."
-          }
-        }
-      }
-    },
-    "Backup imported. Added %1$d transactions and %2$d other records. Recovery backup: %3$@." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ehtiyat nüsxə idxal edildi. Əməliyyatlar: %1$d, digər qeydlər: %2$d. Bərpa nüsxəsi: %3$@."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Резервная копия импортирована. Операций: %1$d, других записей: %2$d. Копия для восстановления: %3$@."
-          }
-        }
-      }
-    },
-    "Add records with new IDs. Keep existing records and current app settings." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yeni ID-li qeydləri əlavə edin. Mövcud qeydlər və cari ayarlar saxlanır."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Добавить записи с новыми ID. Существующие записи и текущие настройки сохранятся."
-          }
-        }
-      }
-    },
-    "Create independent copies, including goals, loans, reminders and repeating entries. Repeating payments can also be duplicated." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Məqsədlər, kreditlər, xatırlatmalar və təkrarlanan qeydlər daxil olmaqla müstəqil surətlər yaradın. Təkrarlanan ödənişlər də təkrarlana bilər."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Создать независимые копии, включая цели, кредиты, напоминания и повторы. Повторяющиеся платежи тоже могут дублироваться."
-          }
-        }
-      }
-    },
-    "Restore the entire backup, including its budget settings. Current data is saved in a recovery backup first." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Büdcə ayarları daxil olmaqla bütün ehtiyat nüsxəni bərpa edin. Əvvəlcə cari məlumatlar bərpa nüsxəsinə saxlanır."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Полностью восстановить резервную копию вместе с настройками бюджета. Сначала текущие данные сохранятся в копию для восстановления."
-          }
-        }
-      }
-    },
-    "New goals, loans and other records" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yeni məqsədlər, kreditlər və digər qeydlər"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Новые цели, кредиты и другие записи"
-          }
-        }
-      }
-    },
-    "New-only compares record IDs, not just amounts and dates." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "«Yalnız yeni» rejimi təkcə məbləğ və tarixi deyil, qeyd ID-lərini müqayisə edir."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Режим «Только новые» сравнивает ID записей, а не только суммы и даты."
-          }
-        }
-      }
-    },
-    "JSON backups contain receipt references, not the photo or PDF files themselves." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "JSON ehtiyat nüsxəsində qəbzlərə istinadlar var, şəkil və PDF fayllarının özü yoxdur."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Резервная копия JSON содержит ссылки на чеки, но не сами фотографии или PDF."
-          }
-        }
-      }
-    },
-    "This replaces current transactions, goals, loans, reminders, categories and budget settings with the backup. A recovery backup must be saved first." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cari əməliyyatlar, məqsədlər, kreditlər, xatırlatmalar, kateqoriyalar və büdcə ayarları ehtiyat nüsxə ilə əvəz ediləcək. Əvvəlcə bərpa nüsxəsi yaradılmalıdır."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Текущие операции, цели, кредиты, напоминания, категории и настройки бюджета будут заменены данными из копии. Сначала обязательно создаётся копия для восстановления."
-          }
-        }
-      }
-    },
-    "For backups and CSV files, choose only new records, add all records or replace all data. A recovery backup is saved before importing." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ehtiyat nüsxə və CSV üçün yalnız yeni qeydləri, bütün qeydləri əlavə edə və ya bütün məlumatları əvəz edə bilərsiniz. İdxaldan əvvəl bərpa nüsxəsi yaradılır."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Для резервных копий и CSV можно выбрать только новые записи, добавить все или заменить все данные. Перед импортом создаётся копия для восстановления."
-          }
-        }
-      }
-    },
-    "Undo import" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "İdxalı geri al"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Отменить импорт"
-          }
-        }
-      }
-    },
-    "This backup contains invalid receipt filenames." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ehtiyat nüsxədə qəbz fayllarının adları etibarsızdır."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "В резервной копии указаны недопустимые имена файлов чеков."
-          }
-        }
-      }
-    },
-    "A recovery backup is saved on this device before removal, including references to receipts. Use Restore removed data in Settings to recover it. This is not a permanent erase of recovery backups." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Silinmədən əvvəl bu cihazda qəbzlərə istinadlarla birlikdə bərpa nüsxəsi saxlanılır. Bərpa üçün Ayarlarda «Silinmiş məlumatları bərpa et» seçin. Bərpa nüsxələri həmişəlik silinmir."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Перед удалением на устройстве сохраняется резервная копия со ссылками на чеки. Восстановить её можно в настройках кнопкой «Восстановить удалённые данные». Резервные копии восстановления не стираются."
-          }
-        }
-      }
-    },
-    "Data removed" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Məlumatlar silindi"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Данные удалены"
-          }
-        }
-      }
-    },
-    "Import failed" : {
-      "comment" : "A title for an alert that indicates that an import failed.",
-      "isCommentAutoGenerated" : true
-    },
-    "Remove all data" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bütün məlumatları sil"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Удалить все данные"
-          }
-        }
-      }
-    },
-    "Remove all entries, repeating entries, goals, loans, reminders, custom categories, category edits and import history. Reset budget settings. App language and voice preferences stay unchanged." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bütün qeydləri, təkrarları, məqsədləri, kreditləri, xatırlatmaları, şəxsi kateqoriyaları, kateqoriya dəyişikliklərini və idxal tarixçəsini sil. Büdcə ayarlarını sıfırla. Tətbiq dili və səs ayarları saxlanılır."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Удалить все записи, повторения, цели, кредиты, напоминания, свои категории, изменения категорий и историю импорта. Сбросить настройки бюджета. Язык приложения и настройки голоса сохранятся."
-          }
-        }
-      }
-    },
-    "Remove all income, expenses, bills and repeating entries. Keep categories, goals, loans, reminders and settings. Goal and loan balances recalculate from their opening amounts." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bütün gəlirləri, xərcləri, hesabları və təkrarlanan qeydləri sil. Kateqoriyalar, məqsədlər, kreditlər, xatırlatmalar və ayarlar saxlanılır. Məqsəd və kredit balansları ilkin məbləğlərdən yenidən hesablanır."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Удалить все доходы, расходы, счета и повторяющиеся записи. Категории, цели, кредиты, напоминания и настройки сохранятся. Балансы целей и кредитов пересчитаются от начальных сумм."
-          }
-        }
-      }
-    },
-    "Remove categories you created. Keep entries and amounts; move affected entries, repeating entries and reminders to Other. Keep built-in categories and their edits." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yaratdığınız kateqoriyaları sil. Qeydlər və məbləğlər saxlanılır; əlaqəli qeydlər, təkrarlar və xatırlatmalar «Digər» kateqoriyasına keçirilir. Daxili kateqoriyalar və dəyişiklikləri saxlanılır."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Удалить созданные вами категории. Записи и суммы сохранятся; связанные записи, повторения и напоминания перейдут в «Другое». Встроенные категории и их изменения сохранятся."
-          }
-        }
-      }
-    },
-    "Remove custom categories only" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yalnız şəxsi kateqoriyaları sil"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Удалить только свои категории"
-          }
-        }
-      }
-    },
-    "Remove data" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Məlumatları sil"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Удалить данные"
-          }
-        }
-      }
-    },
-    "Remove entries only" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yalnız qeydləri sil"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Удалить только записи"
-          }
-        }
-      }
-    },
-    "Remove selected data?" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Seçilmiş məlumatlar silinsin?"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Удалить выбранные данные?"
-          }
-        }
-      }
-    },
-    "Restore removed data" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Silinmiş məlumatları bərpa et"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Восстановить удалённые данные"
-          }
-        }
-      }
-    },
-    "You can recover the previous data using Restore removed data in Settings." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Əvvəlki məlumatları Ayarlarda «Silinmiş məlumatları bərpa et» ilə bərpa edə bilərsiniz."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Прежние данные можно восстановить кнопкой «Восстановить удалённые данные» в настройках."
           }
         }
       }
